@@ -1,9 +1,61 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Daycoval | Saúde das discagens</title><link rel="icon" type="image/png" href="logo-app.png"><link rel="stylesheet" href="style.css?v=indicadores-interativos"><script defer src="app.js?v=unificado"></script><script defer src="occupancy.js?v=consulta-completa"></script><script defer src="cobmais.js?v=unificado"></script><script defer src="publicado.js?v=unificado"></script></head>
-<body><aside><div class="brand"><img src="logo-app.png" alt="" width="34" height="34"><span>Fabricio Stadler</span></div><nav><button data-page="overview" class="active">▦ &nbsp; Discagens</button><button data-page="occupancy">◷ &nbsp; Tempos e ocupação</button><button data-page="pauses">Ⅱ &nbsp; Pausas</button></nav><div class="foot"><i></i> OLOS · Daycoval</div></aside>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Daycoval | Saúde das discagens</title><style>:root{font:14px Inter,system-ui,sans-serif;color:#14264a;background:#f2f5fb;--ink:#11254c;--accent:#07539c;--muted:#495d7c;--line:#dae3f1}*{box-sizing:border-box}body{margin:0}aside{width:216px;background:#0a174c;color:#fff;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;padding:27px 16px}.brand{display:flex;gap:12px;align-items:center;margin:0 8px 43px;font-size:16px;font-weight:750;letter-spacing:-.2px;line-height:1.2}.brand img{display:block;flex:none;border-radius:50%;object-fit:cover}.window small{display:block;font-size:10px;letter-spacing:1.5px;margin-top:3px;color:#bfd0ef}nav{display:grid;gap:8px}button,select,input{font:inherit}button,select,input{border:1px solid #cad7ea;border-radius:8px;background:white;color:var(--ink);padding:10px 12px}button{cursor:pointer;font-weight:650}button:hover{filter:brightness(.95)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #236cd2;outline-offset:2px}nav button{background:transparent;border:0;color:#cbd9f4;text-align:left}nav button.active{background:#20437e;color:#f5f8ff}.foot{margin-top:auto;color:#bfd0ef;padding:10px}.foot i{display:inline-block;background:#93baff;width:8px;height:8px;border-radius:50%;margin-right:7px}main{margin-left:216px}header{padding:14px 32px;background:white;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);font-weight:650}header em{margin:0 10px;color:#7289aa}.primary{background:var(--accent);color:white;border-color:var(--accent)}section{padding:24px 32px 42px;max-width:1600px;margin:auto}.intro{background:linear-gradient(112deg,#0c4787,#0b1753);color:white;border-radius:16px;padding:26px 28px;margin-bottom:18px}.eyebrow{color:#bcd7ff;font-size:11px;letter-spacing:2px;font-weight:750}h1{font-size:clamp(27px,3.2vw,43px);line-height:1.08;letter-spacing:-1.4px;margin:9px 0}p{color:var(--muted);margin:6px 0 14px;line-height:1.5}.intro p{color:#dce8ff;margin-bottom:0}.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:white;border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:16px}.bare{padding:0;border:0;margin:12px 0}label{display:grid;gap:5px;color:var(--muted);font-size:12px;font-weight:650}article,.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:17px;margin-bottom:16px}h2{font-size:17px;margin:0;letter-spacing:-.25px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,156px),1fr));gap:12px;margin-bottom:16px}.stat{padding:14px;margin-bottom:0;min-height:88px;display:grid;align-content:center;gap:5px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:clamp(21px,2vw,26px);display:block;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}.stat:first-child{background:#e7efff;border-color:#ccdcfa}.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-top:6px}.article-title{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.window{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.window b{background:#e7efff;color:var(--accent);border-radius:7px;padding:8px}.window small{color:var(--muted);letter-spacing:0;font-size:12px}#chart{min-height:142px;display:flex;align-items:stretch;gap:7px;overflow-x:auto;padding:3px 0}.empty{margin:auto;text-align:center;padding:22px;color:var(--muted)}.bar{display:flex;flex:1;flex-direction:column;justify-content:end;align-items:center;gap:5px;font-size:11px;color:var(--muted);min-width:48px}.bar-value{color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}.bar i{background:#1764b6;width:75%;border-radius:4px 4px 0 0}.scroll{max-width:100%;overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:9px;border-bottom:1px solid var(--line)}th{background:#edf3fc;font-size:11px}td:first-child,th:first-child{text-align:left}.uploads,.rule-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.upload{border:1px solid var(--line);border-radius:10px;padding:13px;min-width:0}.upload input,.rule-list input{width:100%}.upload select{max-width:100%}.upload details{margin-top:9px}.upload details label{margin-top:7px}.notice{padding:10px 12px;background:#eaf2ff;border-radius:8px}.error{color:#a01c24}@media(max-width:950px){aside{width:166px}main{margin-left:166px}section,header{padding-left:16px;padding-right:16px}}@media(max-width:660px){aside{position:static;width:auto;padding:12px}.brand{margin:0 0 8px}.foot{display:none}nav{display:flex;flex-wrap:wrap;gap:2px}nav button{padding:7px;font-size:12px}main{margin:0}.split,.uploads,.rule-list{grid-template-columns:1fr}}
+
+.bundle-progress{margin-top:16px;max-width:520px}.bundle-progress>div{display:flex;justify-content:space-between;align-items:center;gap:12px}.bundle-progress progress{display:block;width:100%;height:16px;margin-top:5px;accent-color:#07539c}
+
+article,.split>article,.filters label,.rule-list label{min-width:0}
+.filters label{max-width:100%}
+.filters input,.filters select,.article-title select,input[type=file]{max-width:100%}
+.filters button,header button,th,td{white-space:nowrap}
+header{gap:10px;flex-wrap:wrap}
+h1,h2{text-wrap:balance}
+nav button{white-space:nowrap}
+@media(max-width:1100px){.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:950px) and (min-width:661px){aside{width:194px}main{margin-left:194px}}
+@media(max-width:420px){.intro{padding:20px 16px}.stat{padding:12px}}
+
+/* Divisores dos 12 indicadores mantêm as linhas completas. */
+#stats {
+  grid-template-columns: minmax(0, 1fr);
+}
+section:has(> #stats) {
+  container-type: inline-size;
+}
+@container (min-width: 324px) {
+  #stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (min-width: 492px) {
+  #stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container (min-width: 660px) {
+  #stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@container (min-width: 996px) {
+  #stats { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+.pause-chart{overflow-x:auto;padding:8px 0 0}
+.pause-bars{display:flex;gap:4px;min-width:max-content;padding:26px 0 4px}
+.pause-bar{position:relative;flex:1 0 48px;display:grid;grid-template-rows:auto 88px auto;justify-items:center;align-items:end;gap:4px;border:0;border-radius:6px;background:transparent;padding:4px 6px;color:var(--ink);font-size:12px;font-variant-numeric:tabular-nums}
+.pause-bar-fill{width:min(100%,52px);height:var(--bar-height);border-radius:4px 4px 0 0;background:var(--accent)}
+.pause-bar:hover,.pause-bar:focus-visible,.pause-bar[aria-pressed="true"]{background:#edf3fc}
+.pause-bar-tooltip{position:absolute;top:0;left:50%;transform:translate(-50%,-100%);z-index:1;padding:5px 8px;border-radius:5px;background:var(--ink);color:white;white-space:nowrap;pointer-events:none;opacity:0}
+.pause-bar:nth-child(-n+2) .pause-bar-tooltip{left:0;transform:translateY(-100%)}
+.pause-bar:nth-last-child(-n+2):not(:nth-child(-n+2)) .pause-bar-tooltip{left:auto;right:0;transform:translateY(-100%)}
+.pause-bar:hover .pause-bar-tooltip,.pause-bar:focus-visible .pause-bar-tooltip,.pause-bar[aria-pressed="true"] .pause-bar-tooltip{opacity:1}
+
+button.stat{text-align:left;font:inherit}
+button.stat[aria-pressed="true"]{background:#e7efff;border-color:#87a9dd}
+button.stat:first-child:not([aria-pressed="true"]){background:white;border-color:var(--line)}
+button.chart-hour{background:transparent;border:0;padding:0 2px;min-height:120px}
+button.chart-hour:hover,button.chart-hour[aria-pressed="true"]{background:#edf3fc}.discagem-cards{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.discagem-cards>#stats,.discagem-cards>#cobMetrics{display:contents}
+.discagem-cards .stat{flex:1 1 156px;min-width:min(156px,100%);box-sizing:border-box}
+</style><style>#ranking-metas{--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#687386;--line:#e5e9f0;--blue:#3159a6;--green:#16845b;--amber:#b7791f;--red:#b54747}#ranking-metas *{box-sizing:border-box}#ranking-metas{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif}#ranking-metas .wrap{max-width:1300px;margin:28px auto;padding:0 20px}#ranking-metas .top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:18px}#ranking-metas .eyebrow{color:var(--blue);font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.08em}#ranking-metas h1{font-size:26px;margin:4px 0}#ranking-metas .sub,#ranking-metas .muted{color:var(--muted)}#ranking-metas .tag{background:#fff4d6;color:#805b12;border:1px solid #f0d99b;border-radius:20px;padding:7px 11px;font-size:12px;font-weight:700;white-space:nowrap}#ranking-metas .panel,#ranking-metas .card{background:var(--card);border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 8px #17203308}#ranking-metas .filters{padding:16px;margin-bottom:18px;display:grid;grid-template-columns:repeat(4,minmax(140px,1fr)) auto auto;gap:12px;align-items:end}#ranking-metas .field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}#ranking-metas .field input,#ranking-metas .field select{width:100%;height:38px;border:1px solid #d8deea;border-radius:8px;padding:0 10px;background:#fff;color:var(--ink)}#ranking-metas button{height:38px;border:0;border-radius:8px;padding:0 15px;font-weight:700;cursor:pointer}#ranking-metas .primary{background:var(--blue);color:#fff}#ranking-metas .secondary{background:#edf1f7;color:#34425a}#ranking-metas .section{margin:20px 0}#ranking-metas .section h2{font-size:17px;margin:0 0 11px}#ranking-metas .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}#ranking-metas .metric{padding:15px}#ranking-metas .metric .label{font-size:12px;color:var(--muted)}#ranking-metas .metric .value{font-size:23px;font-weight:750;margin-top:5px}#ranking-metas .metric .hint{font-size:11px;color:var(--muted);margin-top:3px}#ranking-metas .podium{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}#ranking-metas .pod{padding:16px;position:relative}#ranking-metas .place{font-size:12px;color:var(--muted);font-weight:700}#ranking-metas .pod strong{display:block;font-size:17px;margin:6px 0}#ranking-metas .score{font-size:25px;font-weight:800;color:var(--blue)}#ranking-metas table{width:100%;border-collapse:collapse}#ranking-metas th,#ranking-metas td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);font-size:13px}#ranking-metas th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:#fafbfc}#ranking-metas tr:last-child td{border-bottom:0}#ranking-metas .table-wrap{overflow:auto}#ranking-metas .rank{font-weight:800;color:var(--blue)}#ranking-metas .bar{height:7px;background:#edf0f5;border-radius:20px;overflow:hidden;min-width:75px}#ranking-metas .bar span{display:block;height:100%;background:var(--blue)}#ranking-metas .detail{padding:16px}#ranking-metas .detail-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}#ranking-metas .detail-head h3{margin:0;font-size:18px}#ranking-metas .goal-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}#ranking-metas .goal{border:1px solid var(--line);border-radius:10px;padding:12px}#ranking-metas .goal h4{font-size:12px;margin:0 0 10px}#ranking-metas .goal .big{font-size:19px;font-weight:800}#ranking-metas .goal .small{font-size:11px;color:var(--muted);margin-top:4px}#ranking-metas .goal .progress{height:6px;background:#edf0f5;border-radius:20px;margin:9px 0 5px;overflow:hidden}#ranking-metas .goal .progress span{display:block;height:100%;background:var(--blue)}#ranking-metas .projection{margin-top:16px}#ranking-metas .projection table td,#ranking-metas .projection table th{white-space:nowrap}#ranking-metas .status{font-weight:700}#ranking-metas .ok{color:var(--green)}#ranking-metas .risk{color:var(--amber)}#ranking-metas .bad{color:var(--red)}#ranking-metas .note{font-size:12px;color:var(--muted);margin-top:10px}#ranking-metas .hide{display:none!important}#ranking-metas .foot{font-size:11px;color:var(--muted);margin:18px 2px}#ranking-metas .empty{padding:22px;text-align:center;color:var(--muted)}@media(max-width:900px){#ranking-metas .filters{grid-template-columns:repeat(2,1fr)}#ranking-metas .metrics{grid-template-columns:repeat(2,1fr)}#ranking-metas .goal-grid{grid-template-columns:repeat(2,1fr)}#ranking-metas .podium{grid-template-columns:1fr}}@media(max-width:520px){#ranking-metas .top{display:block}#ranking-metas .tag{display:inline-block;margin-top:8px}#ranking-metas .filters{grid-template-columns:1fr}#ranking-metas .metrics{grid-template-columns:1fr 1fr}#ranking-metas .goal-grid{grid-template-columns:1fr 1fr}}#ranking-metas .filters{background:#fff;border:1px solid var(--line)}#ranking-metas .detail{margin-bottom:12px}#ranking-metas .top{flex-wrap:wrap}#ranking-metas .metric .value,#ranking-metas .goal .big{overflow-wrap:anywhere}#ranking-metas .tag{white-space:normal}#ranking-metas .wrap{padding:0;margin:4px auto}#ranking-metas .panel table{min-width:0}#ranking-metas .goal-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}</style></head>
+<body><aside><div class="brand"><span>Fabricio Stadler</span></div><nav><button data-page="overview" class="active">▦ &nbsp; Discagens</button><button data-page="occupancy">◷ &nbsp; Tempos e ocupação</button><button data-page="pauses">Ⅱ &nbsp; Pausas</button><button data-page="ranking-metas">Ranking de Metas</button></nav><div class="foot"><i></i> OLOS · Daycoval</div></aside>
 <main>
-<section id="overview"><div class="intro"><div class="eyebrow">MONITORAMENTO OLOS</div><h1>Saúde das discagens</h1></div>
+<section id="overview"><p id="publicStatus" role="status">Carregando dados…</p><div class="intro"><div class="eyebrow">MONITORAMENTO OLOS</div><h1>Saúde das discagens</h1></div>
 <div class="filters"><label>Campanha<select id="campaign"><option value="">Todas</option><option value="PR">DAY_PR_LEVES</option><option value="SC">DAY_SC_LEVES</option><option value="WO">DAY_WO</option><option value="PESADOS">DAY_PESADOS_GERAL</option></select></label><label>De<input type="date" id="from"></label><label>Até<input type="date" id="to"></label><label>Hora<select id="overviewHour"><option value="">Todas</option><option value="0">00h</option><option value="1">01h</option><option value="2">02h</option><option value="3">03h</option><option value="4">04h</option><option value="5">05h</option><option value="6">06h</option><option value="7">07h</option><option value="8">08h</option><option value="9">09h</option><option value="10">10h</option><option value="11">11h</option><option value="12">12h</option><option value="13">13h</option><option value="14">14h</option><option value="15">15h</option><option value="16">16h</option><option value="17">17h</option><option value="18">18h</option></select></label><button id="reset">Limpar filtros</button></div><p id="publishedStatus" role="status"></p><p id="dateFeedback" role="status"></p>
-<div class="stats" id="stats"></div><div class="split"><article><div class="article-title"><div><h2>Desempenho por hora</h2><p>Selecione um card para mudar o indicador. Clique em uma barra para filtrar pela hora.</p></div><select aria-label="Indicador do gráfico" id="chartMetric"></select></div><div id="chart"></div></article><article><div class="article-title"><h2>Ranking de operadores</h2><select id="rankMetric" aria-label="Ordenar ranking por"><option value="attended">Atendidas</option><option value="deal">Acordos</option></select></div><div id="operatorRanking" class="scroll"></div></article></div>
+<div class="discagem-cards"><div id="stats"></div><div id="cobMetrics"></div></div><p id="cobCoverage" role="status"></p><div class="split"><article><div class="article-title"><div><h2>Desempenho por hora</h2><p>Selecione um card para mudar o indicador. Clique em uma barra para filtrar pela hora.</p></div><select aria-label="Indicador do gráfico" id="chartMetric"></select></div><div id="chart"></div></article><article><div class="article-title"><h2>Ranking de operadores</h2><select id="rankMetric" aria-label="Ordenar ranking por"><option value="attended">Atendidas</option><option value="deal">Acordo</option><option value="cpc">CPC</option><option value="cpca">CPC_A</option></select></div><div id="operatorRanking" class="scroll"></div></article></div>
 <article><div class="article-title"><div><h2>Detalhamento das discagens</h2></div><select id="group" aria-label="Agrupar resultados"><option value="day">Por dia</option><option value="hour">Por hora</option><option value="window">Por faixa horária</option><option value="campaign">Por campanha</option><option value="detail">Por dia e hora</option></select></div><div id="detail" class="scroll"></div></article></section>
 
 <section id="occupancy" hidden><div class="intro"><div class="eyebrow">CAPACIDADE DA OPERAÇÃO</div><h1>Tempos e ocupação dos operadores</h1></div>
@@ -13,4 +65,1089 @@
 <article id="occDaily" hidden><h2>Detalhamento diário do operador</h2><div id="occDailyTable" class="scroll"></div></article></section>
 <section id="pauses" hidden><div class="intro"><h1>Pausas</h1></div><div class="filters"><label>Campanha<select id="pauseCampaign"><option value="">Todas</option><option value="PR">DAY_PR_LEVES</option><option value="SC">DAY_SC_LEVES</option><option value="WO">DAY_WO</option><option value="PESADOS">DAY_PESADOS_GERAL</option></select></label><label>De<input id="pauseFrom" type="date"></label><label>Até<input id="pauseTo" type="date"></label><label>Faixa<select id="pauseScope"><option value="all">Dia inteiro</option><option value="priority">Prioritária por campanha</option><option value="am">10h–12h</option><option value="pm">15h–17h</option></select></label><label>Hora de início<select id="pauseHour"><option value="">Todas</option><option value="8">08h</option><option value="9">09h</option><option value="10">10h</option><option value="11">11h</option><option value="12">12h</option><option value="13">13h</option><option value="14">14h</option><option value="15">15h</option><option value="16">16h</option><option value="17">17h</option><option value="18">18h</option></select></label><label>Operador<select id="pauseAgent"><option value="">Todos</option></select></label><label>Tipo<select id="pauseType"><option value="">Todos</option></select></label></div><article><h2>Pausas por hora</h2><div id="pauseChart" class="pause-chart"></div></article><article><h2>Pausas por operador</h2><p id="pauseSummary" role="status"></p><div id="pauseTable" class="scroll"></div><p>A quantidade considera o início da pausa. A duração considera apenas o trecho dentro do recorte. Os motivos são exibidos pela descrição do cadastro OLOS.</p></article></section>
 
-</main></body></html>
+
+
+<section id="ranking-metas" hidden><div class="wrap">
+<div class="top"><div><div class="eyebrow">Control Desk · CobMais</div><h1>Ranking de Metas</h1><div class="sub" id="rm-periodo"></div></div><div class="tag" id="rm-origem"></div></div>
+<div class="panel filters"><div class="field"><label for="rm-mes">Mês</label><select id="rm-mes"></select></div><div class="field"><label for="rm-inicio">Dia inicial</label><select id="rm-inicio"></select></div><div class="field"><label for="rm-fim">Dia final</label><select id="rm-fim"></select></div><div class="field"><label for="rm-operador">Operador</label><select id="rm-operador"><option value="">Todos os operadores</option></select></div><div class="field"><label for="rm-campanha">Campanha</label><select id="rm-campanha"><option value="">Todas as campanhas</option></select></div><button type="button" class="secondary" id="rm-limpar">Limpar filtros</button></div><p id="rm-filtro-status" role="status"></p><p id="rm-receita-status" class="note" role="status"></p>
+<div id="rm-equipe" class="section"><h2>Resumo da equipe</h2><div class="metrics"><div class="card metric"><div class="label">Meta total de receita</div><div class="value" id="rm-metaEquipe">—</div><div class="hint">Soma das metas dos operadores filtrados</div></div><div class="card metric"><div class="label">Receita realizada no período</div><div class="value" id="rm-realEquipe">—</div><div class="hint">Total CobMais no período</div></div><div class="card metric"><div class="label">Projeção de fechamento</div><div class="value" id="rm-projEquipe">—</div><div class="hint">Estimativa baseada nos dias operacionais</div></div><div class="card metric"><div class="label">Operadores projetados para atingir as cinco metas</div><div class="value" id="rm-noRitmo">—</div><div class="hint">Pontuação projetada ≥ 100%</div></div></div><div class="panel table-wrap projection"><table><thead><tr><th>Indicador</th><th>Meta da equipe</th><th>Realizado</th><th>Projeção</th></tr></thead><tbody id="rm-equipe-metricas"></tbody></table></div></div>
+<div id="rm-podSec" class="section"><h2>Pódio</h2><div class="podium" id="rm-podium"></div></div>
+<div id="rm-rankSec" class="section"><h2>Ranking geral</h2><div class="panel table-wrap"><table><thead><tr><th>Pos.</th><th>Operador</th><th>Pontuação</th><th>Receita</th><th>Renegociação</th><th>EAV</th><th>Parcelamento</th><th>Pinpag</th></tr></thead><tbody id="rm-ranking"></tbody></table></div></div>
+<div id="rm-individual" class="section hide"><h2 id="rm-detTitle">Metas e projeção do operador</h2><div id="rm-detalhe"><div class="empty"></div></div></div>
+
+
+</div></section></main>
+
+
+
+<script>
+'use strict';
+const firstReportDay='2026-11-01';
+const el = id => document.getElementById(id);
+const norm = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').toUpperCase();
+const key = value => norm(value).replace(/[^A-Z0-9]/g,'');
+const html = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const list = value => value.split(',').map(norm).filter(Boolean);
+const num = value => value == null ? '—' : value.toLocaleString('pt-BR',{maximumFractionDigits:2});
+const percentFormat = new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct = (a,b) => a == null || !b ? '—' : percentFormat.format(100*a/b)+'%';
+const br = day => day.split('-').reverse().join('/');
+const morning = '10h–12h', afternoon = '15h–17h';
+const priority = {PR:morning,SC:afternoon};
+const campaignNames = {PR:'DAY_PR_LEVES',SC:'DAY_SC_LEVES',WO:'DAY_WO',PESADOS:'DAY_PESADOS_GERAL'};
+const campaignIds={PR:"52",SC:"51",WO:"47",PESADOS:"60"};
+function campaignAliases(rules){
+  return Object.entries(campaignNames).map(([region,name])=>[region,new Set(["WO","PESADOS"].includes(region)
+    ? [campaignIds[region],name,region==="WO"?"DAY - WO":"DAY - PESADOS _GERAL"]
+    : list(rules[region.toLowerCase()]))]);
+}
+const baseline = ['2026-11-10','2026-11-11','2026-11-12'];
+const sources = {attempt:'Tentativas', tab:'Tabulações', tel:'Telefonia', contract:'Contratos'};
+const defaults = {
+  pr:'52, DAY - LEVES - PR - 16-360, PR, '+campaignNames.PR,
+  sc:'51, DAY - LEVES - SC - 16-360, SC, '+campaignNames.SC,
+  cpc:'103, 107, 122, 407, 409, 410, 420, CONTATO COM CLIENTE, ACORDO, ALEGA PAGAMENTO, PREVENTIVO - CONFIRMA PAGAMENTO, Pagamento, Proposta',
+  deal:'103, ACORDO', hang:'413, ATENDE E DESLIGA',
+  hello:'ALÔ, HUMANO, ATENDIMENTO HUMANO, ATENDEU, TERCEIRO, CONTATO COM TERCEIRO, CONTATO COM TERCEIROS',
+  no:'NÃO ATENDE, NO ANSWER, NOANSWER', box:'CAIXA POSTAL, VOICEMAIL', drop:'CHAMADA DERRUBADA, CHAMADAS DERRUBADAS'
+};
+const names = {pr:'Campanha PR · IDs e nomes',sc:'Campanha SC · IDs e nomes',cpc:'CPC OLOS',deal:'Acordo OLOS',hang:'Atende e desliga',hello:'Alô humano e terceiros',no:'Não atende',box:'Caixa postal · PBX 17 e 18',drop:'Derrubadas · PBX 26 (Tear down)'};
+const fields = {
+  id:['ID da discagem','CallId','AttemptId','DialingId','CallHistoryId','IdChamada','InteractionId','CallIdentifier','IdDiscagem','TelecomCallid','CallIdTelecom'],
+  agent:['ID do agente','AgentId','IdAgente','OperatorId'],
+  telecom:['ID da discagem na telefonia','CallIdTelecom','TelecomCallid'],
+  campaign:['Campanha','CampaignName','Campaign','NomeCampanha'],
+  campaignId:['ID da campanha','CampaignId','IdCampanha'],
+  date:['Data e hora ou data','StartDate','CallDate','StartTime','DialingDate','DateTime','DataHora','Data','Date','DataInicio','CallStart','StartDateTime','DialStartTime'],
+  time:['Hora separada','Hora','HoraInicio','Time','CallTime'],
+  tab:['Código de tabulação','DispositionId','TabulationId','TipificationId','ReasonId','DispositionCode','TabulacaoId','CodigoTabulacao'],
+  tabLabel:['Descrição da tabulação','Disposition','Tabulation','Tipification','TabulationName','DispositionName','Tabulacao','DescricaoTabulacao'],
+  tel:['Código de telefonia','CallResultId','TelephonyCode','DialerResultId','SipCode','CodigoTelefonia','PbxDispositionId'],
+  telLabel:['Resultado de telefonia','CallResult','TelephonyResult','DialerResult','StatusTelefonia','CallStatus','ResultadoTelefonia'],
+  contract:['Identificador de contrato','ContractId','ContractNumber','Contrato','NumeroContrato','IdContrato']
+};
+const roles = {attempt:Object.keys(fields),tab:['id','tab','tabLabel'],tel:['id','tel','telLabel'],contract:['id','contract']};
+let criteria = structuredClone(defaults), applied = null, rows = [];
+function show(page) {
+  for (const section of document.querySelectorAll('main section')) section.hidden = section.id !== page;
+  for (const button of document.querySelectorAll('nav button')) {
+    button.classList.toggle('active', button.dataset.page === page);
+    if (button.dataset.page === page) button.setAttribute('aria-current','page'); else button.removeAttribute('aria-current');
+  }
+  if(page==='occupancy')renderOccupancy();
+  if(page==='pauses')renderPauses();
+  window.scrollTo(0,0);
+}
+const cobData={events:new Map(),deals:new Map(),detail:{}};
+const cobLabels={cpc:'CPC',cpca:'CPC_A',deal:'Acordo',cpcRate:'Taxa de CPC'};
+function cobOperator(value){
+  return String(value??'').trim().split(/\r?\n|\s+(?=Aberto\s*\(\d+\)\s*:)/i,1)[0].trim();
+}
+function cobRows(){
+  const result=[];
+  for(const kind of ['events','deals']){
+    if(Array.isArray(cobData.detail[kind])){
+      for(const row of cobData.detail[kind])result.push(row);
+    }
+    else for(const [day,value] of cobData[kind]){
+      result.push({day,hour:null,campaign:'',operator:'',...(kind==='events'?value:{deal:value})});
+    }
+  }
+  return result;
+}
+function cobTotals(items){
+  const total={cpc:null,cpca:null,deal:null};
+  for(const r of items)for(const k of Object.keys(total)){
+    if(r[k]!=null)total[k]=(total[k]??0)+r[k];
+  }
+  return total;
+}
+const labels={n:'Tentativas',hello:'Alô',helloRate:'Taxa de alô',attended:'Atendida',cpc:'CPC OLOS',cpcRate:'Taxa de CPC OLOS',deal:'Acordos OLOS',no:'Não atende',box:'Caixa postal',hang:'Atende e desliga',drop:'Derrubadas',exceeded:'Tabulações excedidas'};
+Object.assign(labels,cobLabels);
+const metricKeys=Object.keys(labels).filter(k=>!(k in cobLabels));
+function aggregate(data) {
+  const values={n:data.reduce((total,row)=>total+(row.count??1),0)};
+  for(const k of ['hello','attended','cpc','deal','no','box','hang','drop','exceeded']) values[k]=data.reduce((total,row)=>total+(row[k]?row.count??1:0),0);
+  if(!data.some(r=>r.tabData)){values.cpc=null;values.deal=null;values.exceeded=null;}
+  if(!data.some(r=>r.attendanceData))values.attended=null;
+  if(!data.some(r=>r.outcomeData)){values.hello=null;values.hang=null;values.no=null;}
+  if(!data.some(r=>r.telData)){
+    if(!values.box)values.box=null;
+    if(!values.drop)values.drop=null;
+  }
+  if(!data.length)values.n=null;
+  return values;
+}
+function display(a,k) {
+  if(k==='cpcRate'&&a.cpcRateUnavailable)return '-';
+  if(k==='helloRate'||k==='cpcRate')return pct(a[k.replace('Rate','')],a.n);
+  return num(a[k]);
+}
+function table(title, data, keys=metricKeys) {
+  if(!data.length)return '<div class="empty">Sem registros para exibir neste recorte.</div>';
+  return '<table><thead><tr><th>'+title+'</th>'+keys.map(k=>'<th>'+labels[k]+'</th>').join('')+'</tr></thead><tbody>'+
+    data.map(([label,a])=>'<tr><td>'+html(label)+'</td>'+keys.map(k=>'<td>'+display(a,k)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function groupBy(data,fn) {
+  const groups=new Map();
+  for(const r of data){const k=fn(r);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r);}
+  return [...groups.entries()].sort(([a],[b])=>a.localeCompare(b,'pt-BR',{numeric:true}));
+}
+function renderOperatorRanking(data) {
+  const metric=el('rankMetric').value==='deal'?'deal':'attended';
+  const operators=new Map();
+  for(const row of data){
+    if(!row.agent||row.agent==='0')continue;
+    if(!operators.has(row.agent))operators.set(row.agent,{attended:0,deal:0,attendanceData:false,tabData:false});
+    const totals=operators.get(row.agent);
+    totals.attended+=row.attended?(row.count??1):0;
+    totals.deal+=row.deal?(row.count??1):0;
+    totals.attendanceData||=row.attendanceData;
+    totals.tabData||=row.tabData;
+  }
+  const name=id=>typeof agentDirectory==='undefined'?'Operador '+id:agentDirectory.get(id)||'Operador '+id;
+  const ranking=[...operators].filter(([,a])=>a[metric]>0)
+    .sort(([id,a],[other,b])=>b[metric]-a[metric]||name(id).localeCompare(name(other),'pt-BR',{sensitivity:'base'}))
+    .slice(0,5);
+  const empty=metric==='deal'?'Nenhum acordo atribuído a operadores neste recorte.':'Nenhuma atendida atribuída a operadores neste recorte.';
+  el('operatorRanking').innerHTML=ranking.length?'<table><thead><tr><th>Operador</th><th>Atendidas</th></tr></thead><tbody>'+
+    ranking.map(([id,a],i)=>'<tr><td>'+(i+1)+'. '+html(name(id))+'</td><td>'+num(a.attendanceData?a.attended:null)+'</td></tr>').join('')+
+    '</tbody></table>':'<p>'+(!applied?'Importe o ZIP do OLOS para ver o ranking.':empty)+'</p>';
+}
+function overview() {
+  
+  const group=el('group').value,campaign=el('campaign').value,hour=el('overviewHour').value;
+  const from=el('from').value,to=el('to').value;
+  const invalidRange=Boolean(from&&to&&from>to);
+  const data=invalidRange?[]:rows.filter(r=>(!campaign||r.campaign===campaign)&&(!from||r.day>=from)&&(!to||r.day<=to)&&(hour===''||r.hour===Number(hour)));
+  const messages=[];
+  if(invalidRange)messages.push('A data inicial deve ser anterior ou igual à data final.');
+  else if(from||to){
+    if(applied&&!rows.some(r=>(!from||r.day>=from)&&(!to||r.day<=to)))messages.push('O ZIP carregado não contém tentativas nesse período.');
+  }
+  if(!data.length&&applied&&!invalidRange&&!messages.length)messages.push('Nenhuma tentativa corresponde aos filtros selecionados.');
+  el('dateFeedback').textContent=messages.join(' ');
+  const commercialRows=cobRows();
+  const scopedDeals=commercialRows.some(r=>r.deal!=null&&r.campaign);
+  const scopedEvents=commercialRows.some(r=>r.cpc!=null&&r.campaign);
+  const general=r=>r.deal!=null?!scopedDeals:!scopedEvents;
+  const facts=invalidRange?[]:commercialRows.filter(r=>(!campaign||r.campaign===campaign||general(r))&&
+    (!from||r.day>=from)&&(!to||r.day<=to)&&(hour===''||r.hour===Number(hour)));
+  const generalLabels=[];
+  if(campaign&&facts.some(r=>r.deal!=null&&general(r)))generalLabels.push('Acordos');
+  if(campaign&&facts.some(r=>r.cpc!=null&&general(r)))generalLabels.push('CPC e CPC_A');
+  el('cobCoverage').textContent=generalLabels.length?
+    generalLabels.join(', ')+' do CobMais exibidos no total geral do período. O relatório não informa a campanha.':'';
+  const commercialTotals=items=>{
+    const totals=cobTotals(items);
+    return campaign&&!scopedEvents?{...totals,cpcRateUnavailable:true}:totals;
+  };
+  if(el('rankMetric').value==='attended')renderOperatorRanking(data);
+  else {
+    const k=el('rankMetric').value;
+    const agreements=k==='deal';
+    const eligible=facts.filter(r=>r[k]>0&&(!agreements||cobOperator(r.operator)));
+    const ordered=groupBy(eligible,r=>cobOperator(r.operator)||'Sem operador')
+      .map(([name,items])=>[name,cobTotals(items)[k]])
+      .sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt-BR'));
+    const ranking=agreements?ordered.slice(0,5):ordered;
+    const medals=['🥇','🥈','🥉'];
+    el('operatorRanking').innerHTML=ranking.length?'<table><thead><tr><th>Operador</th><th>'+labels[k]+'</th></tr></thead><tbody>'+
+      ranking.map(([name,value],i)=>'<tr><td>'+
+        (agreements&&i<medals.length?'<span role="img" aria-label="'+(i+1)+'º lugar">'+medals[i]+'</span> ':'')+
+        html(name)+'</td><td>'+num(value)+'</td></tr>').join('')+'</tbody></table>':'<p>Sem registros no recorte.</p>';
+  }
+  const a={...aggregate(data),...commercialTotals(facts)};
+  const mode=el('chartMetric').value;
+  el('stats').innerHTML=metricKeys.map(k=>'<button type="button" class="stat" data-metric="'+k+
+    '" aria-controls="chart" aria-pressed="'+(k===mode)+'"><span>'+labels[k]+'</span><strong>'+display(a,k)+'</strong></button>').join('');
+  el('cobMetrics').innerHTML=Object.keys(cobLabels).map(k=>'<button type="button" class="stat" data-metric="'+k+'" aria-controls="chart" aria-pressed="'+(k===mode)+'"><span>'+labels[k]+'</span><strong>'+display(a,k)+'</strong></button>').join('');
+  for(const card of document.querySelectorAll('#stats button,#cobMetrics button'))card.onclick=()=>{
+    el('chartMetric').value=card.dataset.metric;
+    overview();
+    document.querySelector('[data-metric="'+card.dataset.metric+'"]').focus();
+  };
+  const hourText=r=>r.hour==null?'Sem horário':r.hour+'h';
+  const detailKey=r=>[campaignNames[r.campaign]||'Sem campanha',group==='day'?r.day:group==='hour'?hourText(r):group==='window'?(r.window||(r.hour==null?'Sem faixa':r.hour>=10&&r.hour<12?morning:r.hour>=15&&r.hour<17?afternoon:'Outras')):group==='detail'?r.day+' '+hourText(r):''].filter(Boolean).join(' · ');
+  function combined(by){
+    const attempts=new Map(groupBy(data,by)), commercial=new Map(groupBy(facts,by));
+    const keys=[...new Set([...attempts.keys(),...commercial.keys()])].sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true}));
+    return keys.map(k=>[k,{...aggregate(attempts.get(k)||[]),...commercialTotals(commercial.get(k)||[])}]);
+  }
+  el('detail').innerHTML=table('Campanha',combined(detailKey).map(([label,metrics])=>[label.replace(/\d{4}-\d{2}-\d{2}/g,br),metrics]),[...metricKeys,...Object.keys(cobLabels)]);
+  const points=combined(r=>r.hour==null?'Sem horário':String(r.hour)).map(([h,metrics])=>{
+    const value=mode.endsWith('Rate')?(metrics[mode.slice(0,-4)]??0)/metrics.n:metrics[mode];
+    return {h,value:Number.isFinite(value)?value:0,label:display(metrics,mode)};
+  }).filter(point=>point.label!=='—');
+  const max=Math.max(1e-9,...points.map(({value})=>value??0));
+  const selectableHours=new Set(Array.from(el('overviewHour').options,option=>option.value));
+  el('chart').innerHTML=points.some(({label})=>label!=='—')?points.map(({h,value,label})=>{
+    const hourLabel=h==='Sem horário'?h:String(h).padStart(2,'0')+'h';
+    const bar='<strong class="bar-value">'+label+'</strong><i aria-hidden="true" style="height:'+((value??0)/max*94)+'px"></i><span>'+hourLabel+'</span>';
+    if(!selectableHours.has(h))return '<div class="bar">'+bar+'</div>';
+    return '<button type="button" class="bar chart-hour" data-hour="'+h+'" aria-pressed="'+(hour===h)+
+      '" aria-label="'+hourLabel+' · '+labels[mode]+' · '+label+'">'+bar+'</button>';
+  }).join(''):'<div class="empty">'+(applied?'Sem dados para o indicador selecionado.':'Importe os exports para ver a distribuição por hora.')+'</div>';
+  for(const bar of el('chart').querySelectorAll('button'))bar.onclick=()=>{
+    el('overviewHour').value=hour===bar.dataset.hour?'':bar.dataset.hour;
+    overview();
+    (el('chart').querySelector('[data-hour="'+bar.dataset.hour+'"]')??el('overviewHour')).focus();
+  };
+
+}
+for(const b of document.querySelectorAll('[data-page]')) b.onclick=()=>show(b.dataset.page);
+el('chartMetric').innerHTML=[...metricKeys,...Object.keys(cobLabels)].map(k=>'<option value="'+k+'">'+labels[k]+'</option>').join('');
+for(const id of ['campaign','from','to','overviewHour','group','chartMetric','rankMetric'])el(id).onchange=overview;
+for(const id of ['from','to'])el(id).oninput=overview;
+el('reset').onclick=()=>{for(const id of ['campaign','from','to','overviewHour'])el(id).value='';overview();};
+</script><script>
+'use strict';
+const hourMs=3600000;
+const pauseReasons=new Map(Object.entries({
+  "100": "Pausa 10",
+  "101": "Almoco",
+  "102": "Lanche",
+  "103": "Saida Particular",
+  "104": "Banheiro",
+  "105": "Atendimento Recepcao",
+  "106": "Feedback",
+  "107": "Treinamento",
+  "108": "Livre",
+  "109": "Conferencia",
+  "110": "Pausa 20",
+  "111": "CST_LANCHE",
+  "112": "CST_DESCANSO",
+  "113": "Laboral",
+  "114": "NR17",
+  "115": "Reuniao",
+  "116": "Proposta",
+  "117": "Retorno"
+}));
+function pauseReasonLabel(reason){
+  if(!reason||reason==='0')return 'Sem motivo informado';
+  if(/^\d+$/.test(reason))return pauseReasons.get(reason)||'Descrição indisponível';
+  return reason;
+}
+const occupancyStates={'1':'idle','2':'talk','3':'wrap','4':'pause','9':'manual'};
+const occupancyLabels={logged:'Tempo logado',pause:'Pausa',available:'Logado sem pausa',talk:'Atendimento',wrap:'Tabulação',idle:'Ocioso (OLOS)',manual:'Chamada manual'};
+function olosTime(value) {
+  const match=/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})(?:[.,](\d+))?$/.exec(value.trim());
+  if(!match)return NaN;
+  const [,y,m,d,h,min,s,f='']=match;
+  const day=[y,m,d].join('-');
+  if(!isoDate(day)||+h>23||+min>59||+s>59)return NaN;
+  // Use the clock in the export without applying a browser timezone offset.
+  return Date.parse(day+'T'+h+':'+min+':'+s+'.'+f.padEnd(3,'0').slice(0,3)+'Z');
+}
+function sourceColumns(parsed, fields) {
+  const headers=parsed.header.map(key);
+  const indexes=fields.map(field=>headers.indexOf(key(field)));
+  if(indexes.includes(-1))throw Error('Colunas obrigatórias: '+fields.join(', ')+'.');
+  return indexes;
+}
+function occupancyTimeline(logins,states,campaignRules) {
+  const definitions={
+    login:['AgentId','CampaignId','StartLogin','EndLogin'],
+    state:['AgentId','CampaignId','StartState','EndState','AgentStatus']
+  };
+  const aliases=campaignAliases(campaignRules);
+  const groups=new Map();
+  const eventRows=[], seen=new Set();
+  let invalid=0, conflicts=0;
+  for(const [kind,parts] of [['login',logins],['state',states]]){
+    for(const parsed of parts){
+      const columns=sourceColumns(parsed,definitions[kind]);
+      const headers=parsed.header.map(key);
+      const eventId=headers.indexOf(kind==='login'?'LOGINRAWDATAID':'AGENTSTATERAWDATAID');
+      const reasonColumn=headers.indexOf('REASON');
+      for(const record of parsed.records){
+        const [agent,campaign,start,end,status]=columns.map(i=>record[i].trim());
+        const code=norm(campaign);
+        const matches=aliases.filter(([,values])=>values.has(code));
+        if(matches.length!==1)continue;
+        const region=matches[0][0];
+        const a=olosTime(start),b=olosTime(end);
+        const reason=record[reasonColumn]?.trim()||'Sem motivo informado';
+        const id=record[eventId]?.trim();
+        const identity=JSON.stringify([kind,id||[region,agent,start,end,status,reason]]);
+        if(seen.has(identity))continue;
+        seen.add(identity);
+        const validEnd=Number.isFinite(b)&&b>=a;
+        if(agent&&Number.isFinite(a)){
+          if(kind==='login'){
+            eventRows.push({region,agent,stamp:a,type:'login'});
+            if(validEnd)eventRows.push({region,agent,stamp:b,type:'logout'});
+          }else if(validEnd&&status==='4'){
+            eventRows.push({region,agent,stamp:a,end:b,type:'pause',reason});
+          }
+        }
+        if(!agent||!Number.isFinite(a)||!validEnd){invalid++;continue;}
+        if(a===b)continue;
+        const group=JSON.stringify([region,agent]);
+        const type=kind==='login'?'logged':(occupancyStates[status]??'other');
+        if(!groups.has(group))groups.set(group,[]);
+        groups.get(group).push([a,type,1],[b,type,-1]);
+      }
+    }
+  }
+  const firstReportTime=Date.parse(firstReportDay+'T00:00:00Z');
+  const output=[];
+  for(const [group,events] of groups){
+    const [region,agent]=JSON.parse(group);
+    const hours=new Map();
+    const active={};
+    events.sort((a,b)=>a[0]-b[0]);
+    let previous=events[0][0];
+    for(const [stamp,type,delta] of events){
+      const logged=active.logged>0, idle=active.idle>0;
+      if((logged||idle)&&stamp>previous){
+        const observed=['pause','talk','wrap','manual','idle'].filter(state=>active[state]>0);
+        if(logged&&observed.length>1)conflicts+=stamp-previous;
+        const primary=observed[0];
+        for(let cursor=Math.max(previous,firstReportTime);cursor<stamp;){
+          const bucket=Math.floor(cursor/hourMs)*hourMs;
+          const next=Math.min(stamp,bucket+hourMs);
+          if(!hours.has(bucket))hours.set(bucket,{logged:0,pause:0,talk:0,wrap:0,idle:0,manual:0});
+          const values=hours.get(bucket),duration=next-cursor;
+          if(idle)values.idle+=duration;
+          if(logged){
+            values.logged+=duration;
+            if(primary&&primary!=='idle')values[primary]+=duration;
+          }
+          cursor=next;
+        }
+      }
+      active[type]=(active[type]??0)+delta;
+      previous=stamp;
+    }
+    for(const [bucket,values] of hours){
+      const date=new Date(bucket);
+      output.push({region,agent,day:date.toISOString().slice(0,10),hour:date.getUTCHours(),...values});
+    }
+  }
+  return {output,eventRows,invalid,conflicts};
+}
+function summarizeOccupancy(items) {
+  const summary={logged:0,pause:0,talk:0,wrap:0,idle:0,manual:0};
+  for(const row of items)for(const field of Object.keys(summary))summary[field]+=row[field];
+  summary.available=summary.logged-summary.pause;
+  summary.occupied=summary.talk+summary.wrap;
+  return summary;
+}
+function clock(ms) {
+  const s=Math.round(ms/1000);
+  return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':');
+}
+let occupancyRows=[], occupancyEvents=[], agentDirectory=new Map();
+function readAgentDirectory(parsed) {
+  const headers=parsed.header.map(key);
+  const id=headers.indexOf('AGENTID'), name=headers.indexOf('USERNAME');
+  if(id<0||name<0)throw Error('Cadastro de agentes: use um CSV com AgentId e UserName.');
+  const directory=new Map();
+  const loginColumn=headers.indexOf('LOGIN'), agentFlag=headers.indexOf('FLAGAGENT');
+  directory.rankingRoster=[];
+  for(const row of parsed.records){
+    const agent=row[id]?.trim(), userName=row[name]?.trim();
+    if(agent&&userName)directory.set(agent,userName);
+    if(agent&&agent!=='0'&&userName&&(agentFlag<0||/^(1|true)$/i.test(row[agentFlag]||''))){
+      directory.rankingRoster.push({agent,login:row[loginColumn]||'',name:userName});
+    }
+  }
+  return directory;
+}
+function agentLabel(agent) {
+  return agentDirectory.get(agent)??'Nome não cadastrado';
+}
+const agentCollator=new Intl.Collator('pt-BR',{sensitivity:'base',numeric:true});
+function compareAgentGroups(left,right,agentIndex){
+  const a=JSON.parse(left),b=JSON.parse(right);
+  const first=agentDirectory.get(a[agentIndex]),second=agentDirectory.get(b[agentIndex]);
+  if(Boolean(first)!==Boolean(second))return first?-1:1;
+  return agentCollator.compare(first??'',second??'')||agentCollator.compare(left,right);
+}
+function occupancyRate(summary) {
+  return summary.available>0?summary.occupied/summary.available:null;
+}
+function syncOccupancyAgents() {
+  const control=el('occAgent');
+  const selected=control.value;
+  const campaign=el('occCampaign').value, from=el('occFrom').value, to=el('occTo').value;
+  const inRange=(region,day)=>matchesOccupancy(region,day,0,campaign,from,to,'all');
+  const agents=new Set(occupancyRows.filter(row=>row.agent&&inRange(row.region,row.day)).map(row=>row.agent));
+  for(const event of occupancyEvents){
+    if(event.agent&&(event.type==='login'||event.type==='logout')&&
+      inRange(event.region,new Date(event.stamp).toISOString().slice(0,10)))agents.add(event.agent);
+  }
+  for(const row of rows)if(row.tabData&&row.exceeded&&row.agent&&row.agent!=='0'&&inRange(row.campaign,row.day))agents.add(row.agent);
+  setAgentOptions(control,agents,selected);
+}
+function setAgentOptions(control,agents,selected){
+  const sorted=[...agents].sort((a,b)=>agentCollator.compare(agentLabel(a),agentLabel(b))||agentCollator.compare(a,b));
+  control.innerHTML='<option value="">Todos</option>'+sorted.map(id=>'<option value="'+html(id)+'">'+html(agentLabel(id))+'</option>').join('');
+  control.value=agents.has(selected)?selected:'';
+}
+function renderOccupancy() {
+  syncOccupancyAgents();
+  const campaign=el('occCampaign').value, from=el('occFrom').value, to=el('occTo').value;
+  const selectedAgent=el('occAgent').value;
+  const data=occupancyRows.filter(r=>(!selectedAgent||r.agent===selectedAgent)&&matchesOccupancy(r.region,r.day,r.hour,campaign,from,to,'all'));
+  const groupKey=(region,agent,day)=>JSON.stringify([region,agent,day]);
+  const groups=groupBy(data,r=>groupKey(r.region,r.agent,r.day));
+  const columns=Object.keys(occupancyLabels);
+  const exceeded=new Map();
+  const coverage=new Set();
+  let tabulated=0,unassigned=0;
+  for(const row of rows){
+    if(!row.tabData||(selectedAgent&&row.agent!==selectedAgent))continue;
+    if(!matchesOccupancy(row.campaign,row.day,row.hour,campaign,from,to,'all'))continue;
+    tabulated+=row.count??1;
+    if(!row.agent||row.agent==='0'){
+      if(row.exceeded)unassigned+=row.count??1;
+      continue;
+    }
+    const k=groupKey(row.campaign,row.agent,row.day);
+    coverage.add(k);
+    if(row.exceeded)exceeded.set(k,(exceeded.get(k)??0)+(row.count??1));
+  }
+  el('occTabStatus').textContent=!rows.length?'Carregue o ZIP com o AttemptsRawData em Importar.':
+    !tabulated?'Nenhuma tabulação importada neste recorte. Confira as datas e a coluna DispositionId no AttemptsRawData.':
+    unassigned?num(unassigned)+' excedidas sem agente na tentativa. A contagem individual depende do AgentId no CSV.':'';
+  el('occTabStatus').hidden=!el('occTabStatus').textContent;
+  const counts=new Map();
+  for(const event of occupancyEvents){
+    const {region,agent,stamp,type}=event;
+    if((type!=='login'&&type!=='logout')||(selectedAgent&&agent!==selectedAgent))continue;
+    const day=new Date(stamp).toISOString().slice(0,10);
+    if(!matchesOccupancy(region,day,0,campaign,from,to,'all'))continue;
+    const label=groupKey(region,agent,day);
+    if(!counts.has(label))counts.set(label,{login:0,logout:0});
+    if(type==='login'||type==='logout')counts.get(label)[type]++;
+  }
+  const existing=new Set(groups.map(([label])=>label));
+  for(const label of new Set([...counts.keys(),...exceeded.keys()]))if(!existing.has(label))groups.push([label,[]]);
+  const daily=groups.map(([label,items])=>{
+    const [region,agent,day]=JSON.parse(label);
+    const events=counts.get(label)??{login:0,logout:0};
+    return {region,agent,day,items,...events,exceeded:coverage.has(label)?exceeded.get(label)??0:null};
+  });
+  const operators=groupBy(daily,row=>row.agent).map(([agent,days])=>({
+    agent,
+    items:days.flatMap(row=>row.items),
+    login:days.reduce((sum,row)=>sum+row.login,0),
+    logout:days.reduce((sum,row)=>sum+row.logout,0),
+    exceeded:days.some(row=>row.exceeded!==null)?days.reduce((sum,row)=>sum+(row.exceeded??0),0):null
+  }));
+  const withMetrics=row=>{
+    const summary=summarizeOccupancy(row.items);
+    return {...row,...summary,rate:occupancyRate(summary)};
+  };
+  const byName=(a,b)=>Number(!agentDirectory.has(a.agent))-Number(!agentDirectory.has(b.agent))||
+    agentCollator.compare(agentLabel(a.agent),agentLabel(b.agent))||agentCollator.compare(a.agent,b.agent);
+  const ordered=operators.map(withMetrics).sort(byName);
+  const headings=columns.map(k=>'<th scope="col">'+occupancyLabels[k]+'</th>').join('')+
+    '<th scope="col">Ocupação</th><th scope="col">Login</th><th scope="col">Logout</th><th scope="col">Tabulações excedidas</th>';
+  const cells=row=>columns.map(k=>'<td>'+(row.items.length?clock(row[k]):'—')+'</td>').join('')+
+    '<td>'+(row.rate===null?'—':pct(row.occupied,row.available))+'</td><td>'+num(row.login)+
+    '</td><td>'+num(row.logout)+'</td><td>'+(row.exceeded===null?'—':num(row.exceeded))+'</td>';
+  el('occTable').innerHTML=ordered.length?'<table><thead><tr><th scope="col">Operador</th>'+headings+
+    '</tr></thead><tbody>'+ordered.map(row=>'<tr><td>'+html(agentLabel(row.agent))+'</td>'+cells(row)+'</tr>').join('')+
+    '</tbody></table>':'<p>Sem sessões, intervalos ociosos ou tabulações excedidas neste recorte.</p>';
+  el('occDaily').hidden=!selectedAgent||!daily.length;
+  el('occDailyTable').innerHTML=el('occDaily').hidden?'':'<table><thead><tr><th scope="col">Data</th>'+
+    '<th scope="col">Campanha</th>'+headings+'</tr></thead><tbody>'+
+    daily.map(withMetrics).sort((a,b)=>a.day.localeCompare(b.day)||a.region.localeCompare(b.region))
+      .map(row=>'<tr><td>'+br(row.day)+'</td><td>'+campaignNames[row.region]+'</td>'+cells(row)+'</tr>').join('')+
+    '</tbody></table>';
+}
+for(const id of ['occCampaign','occAgent','occFrom','occTo'])el(id).onchange=renderOccupancy;
+renderOccupancy();
+
+function matchesOccupancy(region,day,hour,campaign,from,to,scope){
+  if(scope==='priority'&&!priority[region])return false;
+  const window=scope==='priority'?(region==='PR'?'am':'pm'):scope;
+  return day>=firstReportDay&&(!campaign||region===campaign)&&(!from||day>=from)&&(!to||day<=to)&&
+    (window==='all'||(window==='am'?hour>=10&&hour<12:hour>=15&&hour<17));
+}
+function renderPauseChart(pauses,selectedHour){
+  const chart=el('pauseChart');
+  const totals=new Map();
+  for(const pause of pauses){
+    if(!pause.started)continue;
+    const hour=Number(pause.start.slice(11,13));
+    if(!totals.has(hour))totals.set(hour,{count:0,duration:0});
+    const total=totals.get(hour);
+    total.count++;
+    total.duration+=pause.duration;
+  }
+  const hours=selectedHour===''?Array.from({length:11},(_,i)=>i+8):[Number(selectedHour)];
+  const peak=Math.max(1,...hours.map(hour=>totals.get(hour)?.count??0));
+  if(!hours.some(hour=>totals.has(hour))){
+    chart.innerHTML='<p>Sem pausas iniciadas nas horas exibidas.</p>';
+    return;
+  }
+  chart.innerHTML='<div class="pause-bars">'+hours.map(hour=>{
+    const {count,duration}=totals.get(hour)??{count:0,duration:0};
+    const label=String(hour).padStart(2,'0')+'h';
+    const description='Tempo total em pausa: '+clock(duration);
+    return '<button type="button" class="pause-bar" aria-label="'+label+', '+num(count)+(count===1?' pausa':' pausas')+'" aria-describedby="pause-duration-'+hour+'" aria-pressed="false">'+
+      '<strong>'+num(count)+'</strong><span class="pause-bar-fill" aria-hidden="true" style="--bar-height:'+Math.max(2,100*count/peak)+'%"></span><span>'+label+'</span>'+
+      '<span class="pause-bar-tooltip" id="pause-duration-'+hour+'" role="tooltip">'+description+'</span></button>';
+  }).join('')+'</div>';
+  for(const bar of chart.querySelectorAll('button')){
+    bar.onclick=()=>{
+      const pressed=bar.getAttribute('aria-pressed')==='true';
+      chart.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed','false');
+      bar.setAttribute('aria-pressed',String(!pressed));
+    };
+    bar.onkeydown=event=>{
+      if(event.key==='Escape'){
+        bar.setAttribute('aria-pressed','false');
+        bar.blur();
+      }
+    };
+  }
+}
+function renderPauses(){
+  const campaign=el('pauseCampaign').value, from=el('pauseFrom').value, to=el('pauseTo').value, scope=el('pauseScope').value;
+  const selectedHour=el('pauseHour').value;
+  const pauses=[];
+  for(const event of occupancyEvents){
+    if(event.type!=='pause')continue;
+    const start=new Date(event.stamp);
+    if(selectedHour!==''&&start.getUTCHours()!==Number(selectedHour))continue;
+    let duration=0,started=false;
+    for(let cursor=event.stamp;cursor<event.end;){
+      const date=new Date(cursor);
+      const next=Math.min(event.end,(Math.floor(cursor/hourMs)+1)*hourMs);
+      if(matchesOccupancy(event.region,date.toISOString().slice(0,10),date.getUTCHours(),campaign,from,to,scope)){
+        duration+=next-cursor;
+        if(cursor===event.stamp)started=true;
+      }
+      cursor=next;
+    }
+    if(duration>0)pauses.push({...event,start:start.toISOString(),duration,started,label:pauseReasonLabel(event.reason)});
+  }
+  const control=el('pauseAgent');
+  setAgentOptions(control,new Set(pauses.map(pause=>pause.agent)),control.value);
+  const byAgent=pauses.filter(pause=>!control.value||pause.agent===control.value);
+  const typeControl=el('pauseType');
+  const previousType=typeControl.value;
+  const types=new Set(byAgent.map(pause=>pause.label));
+  typeControl.innerHTML='<option value="">Todos</option>'+[...types].sort(agentCollator.compare)
+    .map(type=>'<option value="'+html(type)+'">'+html(type)+'</option>').join('');
+  typeControl.value=types.has(previousType)?previousType:'';
+  const visible=byAgent.filter(pause=>!typeControl.value||pause.label===typeControl.value);
+  renderPauseChart(visible,selectedHour);
+  const duration=visible.reduce((sum,pause)=>sum+pause.duration,0);
+  const count=visible.filter(pause=>pause.started).length;
+  el('pauseSummary').textContent=visible.length?num(count)+' pausas iniciadas no recorte · '+clock(duration)+' em pausa.':!applied?'Carregue o ZIP em Importar para ver as pausas.':'Sem pausas disponíveis neste recorte.';
+  visible.sort((a,b)=>agentCollator.compare(agentLabel(a.agent),agentLabel(b.agent))||a.stamp-b.stamp);
+  el('pauseTable').innerHTML=visible.length?'<table><thead><tr><th>Campanha</th><th>Data de início</th><th>Operador</th><th>Tipo</th><th>Início</th><th>Fim</th><th>Tempo em pausa</th></tr></thead><tbody>'+visible.map(pause=>{
+    const end=new Date(pause.end).toISOString();
+    const endTime=(end.slice(0,10)!==pause.start.slice(0,10)?br(end.slice(0,10))+' ':'')+end.slice(11,19);
+    return     '<tr><td>'+campaignNames[pause.region]+'</td><td>'+br(pause.start.slice(0,10))+'</td><td>'+html(agentLabel(pause.agent))+'</td><td>'+html(pause.label)+'</td><td>'+pause.start.slice(11,19)+'</td><td>'+endTime+'</td><td>'+clock(pause.duration)+'</td></tr>'
+  }).join('')+'</tbody></table>':'';
+}
+for(const id of ['pauseCampaign','pauseFrom','pauseTo','pauseScope','pauseHour','pauseAgent','pauseType'])el(id).onchange=renderPauses;
+renderPauses();
+</script><script>
+
+(() => {
+  'use strict';
+
+  const goals = {
+    receita: [7000, 'Receita'],
+    renegociacao: [4, 'Renegociação implantada'],
+    eav: [1, 'EAV finalizada'],
+    parcelamento: [2, 'Parcelamento pago'],
+    pinpag: [1, 'Pinpag pago']
+  };
+  const keys = Object.keys(goals);
+  const byId = id => document.getElementById('rm-' + id);
+  const escape = value => String(value).replace(/[&<>"']/g, char =>
+    ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[char]);
+  const money = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL'});
+  const number = new Intl.NumberFormat('pt-BR', {maximumFractionDigits:2});
+  const percent = new Intl.NumberFormat('pt-BR', {style:'percent', maximumFractionDigits:1});
+  const missing = 'Indisponível';
+  const fmt = (key, value) => value == null ? missing :
+    (key === 'receita' ? money : number).format(value);
+  const pct = value => value == null ? missing : percent.format(value);
+  const day = value => new Date(value + 'T00:00:00Z');
+  const iso = value => value.toISOString().slice(0, 10);
+  const dateValid = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+    Number.isFinite(+day(value)) && iso(day(value)) === value;
+  const nextDay = value => iso(new Date(+day(value) + 86400000));
+  const monthEnd = value => {
+    const date = day(value);
+    return iso(new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 0)));
+  };
+  const today = () => new Intl.DateTimeFormat('sv-SE', {timeZone:'America/Sao_Paulo'}).format(new Date());
+  const dateBR = value => value.split('-').reverse().join('/');
+  const nameOf = (name, login) => /^api\.239$/i.test(login || name) ? 'Portal' : name;
+  let source = null;
+  let commissions = null;
+  let operationControl = null;
+  let roster = [];
+  let operatorActivity = [];
+  let publishedCalendar = null;
+  let zipCampaigns = null;
+  let active;
+
+  function isWorkday(value, calendar) {
+    if (Object.hasOwn(calendar.overrides, value)) return calendar.overrides[value];
+    if (calendar.holidays.includes(value)) return false;
+    const date = day(value);
+    const weekday = date.getUTCDay();
+    const dateOfMonth = date.getUTCDate();
+    return (weekday >= 1 && weekday <= 5) ||
+      (weekday === 6 && (dateOfMonth <= 7 || dateOfMonth + 7 > Number(monthEnd(value).slice(-2))));
+  }
+
+  function workdays(start, end, calendar) {
+    let count = 0;
+    for (let value = start; value <= end; value = nextDay(value)) {
+      if (isWorkday(value, calendar)) count++;
+    }
+    return count;
+  }
+
+  const cappedRatio = ratio => Math.max(0, Math.min(1, ratio));
+
+  function score(values) {
+    if (keys.every(key => values[key] == null)) return null;
+    return keys.reduce((total, key) => total + cappedRatio((values[key] ?? 0) / goals[key][0]), 0) / keys.length;
+  }
+
+  function project(key, actual, elapsed, remaining) {
+    const target = goals[key][0];
+    const left = actual == null ? null : Math.max(0, target - actual);
+    const forecast = actual == null || remaining == null || elapsed === 0 ? null :
+      actual + actual / elapsed * remaining;
+    const daily = left == null || remaining == null ? null : left === 0 ? 0 : remaining ? left / remaining : null;
+    const ratio = forecast == null ? null : key === 'receita' ? forecast / target : cappedRatio(forecast / target);
+    const status = ratio == null ? missing : ratio >= 1 ? 'No ritmo' : ratio >= .75 ? 'Em atenção' : 'Abaixo do ritmo';
+    return {actual, left, forecast, daily, ratio, status, attainment:actual == null ? null : key === 'receita' ? actual / target : cappedRatio(actual / target)};
+  }
+
+  function validate(data) {
+    const check = (test, message) => { if (!test) throw new Error(message); };
+    check(data?.version === 1 && Array.isArray(data.coverage) && Array.isArray(data.rows) &&
+      data.mappings && data.calendar, 'Formato de metas inválido.');
+    const calendar = data.calendar;
+    check(Array.isArray(calendar.months) && calendar.months.every(value => dateValid(value + '-01')) &&
+      Array.isArray(calendar.holidays) && calendar.holidays.every(dateValid) &&
+      calendar.overrides && Object.entries(calendar.overrides).every(([value, work]) => dateValid(value) && typeof work === 'boolean'),
+    'Calendário operacional inválido.');
+    const nonempty = value => typeof value === 'string' && value.trim() === value && value.length > 0;
+    check(Object.keys(data.mappings).every(key => keys.includes(key) && nonempty(data.mappings[key])),
+      'Informe a referência de origem de cada indicador mapeado.');
+    const identities = new Map();
+    const groups = new Map();
+    const identity = item => JSON.stringify([item.login, item.campaign]);
+    for (const item of data.coverage) {
+      check(item && nonempty(item.login) && nonempty(item.name) && nonempty(item.campaign) &&
+        dateValid(item.start) && dateValid(item.end) && item.start <= item.end &&
+        Array.isArray(item.metrics) && item.metrics.every(key => Object.hasOwn(data.mappings, key)),
+      'Cobertura, vínculo operacional ou mapeamento inválido.');
+      const name = nameOf(item.name, item.login);
+      check(!identities.has(item.login) || identities.get(item.login) === name, 'Nomes divergentes para o mesmo login.');
+      identities.set(item.login, name);
+      const id = identity(item);
+      if (!groups.has(id)) groups.set(id, []);
+      groups.get(id).push(item);
+    }
+    const seen = new Set();
+    for (const row of data.rows) {
+      check(row && dateValid(row.day) && Object.hasOwn(data.mappings, row.metric) &&
+        Number.isFinite(row.value) && row.value >= 0 &&
+        (row.metric === 'receita' || Number.isSafeInteger(row.value)), 'Realizado diário inválido.');
+      const id = JSON.stringify([identity(row), row.day, row.metric]);
+      check(!seen.has(id), 'Há totais diários duplicados.');
+      seen.add(id);
+      check(groups.get(identity(row))?.some(item => item.start <= row.day && row.day <= item.end &&
+        item.metrics.includes(row.metric)), 'Realizado fora da cobertura declarada.');
+    }
+    return data;
+  }
+
+  function systemAccount(value) {
+    const normalized = norm(value);
+    return /^(PORTAL|API|BOT|URA|SISTEMA|SYSTEM|INTEGRACAO|AUTOMACAO|ADMIN(?:ISTRADOR)?|DISCADOR|ROBO|TESTE)(?:$|[ ._@/-]|\d)/.test(normalized) ||
+      /^(SEM OPERADOR|SEM NOME|NOME NAO CADASTRADO|OPERADOR NAO IDENTIFICADO)$/.test(normalized);
+  }
+
+  function personName(value) {
+    return /^\p{L}[\p{L}'’-]*(?:\s+\p{L}[\p{L}'’-]*)+$/u.test(value) && !systemAccount(value);
+  }
+
+  function commissionIdentity(label, fallbackName = '') {
+    if (systemAccount(label) || systemAccount(fallbackName)) return null;
+    const normalized = norm(label);
+    const coverage = source?.coverage ?? [];
+    const exact = coverage.find(item => norm(item.login) === normalized);
+    const byName = new Map(coverage.filter(item => norm(item.name) === normalized)
+      .map(item => [item.login, item]));
+    const declared = exact || (byName.size === 1 ? byName.values().next().value : null);
+    const declaredName = declared?.name || fallbackName;
+    const aliases = new Set([normalized, norm(declared?.login), norm(declaredName)].filter(Boolean));
+    const matches = new Map(roster.filter(item =>
+      [item.agent,item.login,item.name].some(value => aliases.has(norm(value)))).map(item => [item.agent,item]));
+    if (matches.size === 1) {
+      const [item] = matches.values();
+      if (systemAccount(item.login) || !personName(item.name)) return null;
+      return {id:declared?.login || 'olos:' + item.agent, name:item.name};
+    }
+    if (roster.length || matches.size > 1) return null;
+    const name = declaredName || label;
+    return personName(name) ? {id:declared?.login || 'cobmais:' + normalized, name} : null;
+  }
+
+  function commissionOperators(campaign, period = null) {
+    const list = new Map();
+    const identities = new Map();
+    for (const row of commissions?.payments ?? []) {
+      if (campaign && row.campaign !== campaign) continue;
+      if (period && (row.day < period.start || row.day > period.end)) continue;
+      if (!identities.has(row.label)) identities.set(row.label, commissionIdentity(row.label));
+      const item = identities.get(row.label);
+      if (item) list.set(item.id, item);
+    }
+    return list;
+  }
+
+  function commissionTotals(filter) {
+    const byOperator = new Map();
+    if (!commissions) return {byOperator, total:null, note:''};
+    if (!commissions.end) return {byOperator, total:null, note:'Relatório de Comissões sem lançamentos Daycoval a partir de 01/11/2026.'};
+    const coverage = dateBR(commissions.start) + ' a ' + dateBR(commissions.end);
+    const from=filter.start>commissions.start?filter.start:commissions.start;
+    const through=filter.end<commissions.end?filter.end:commissions.end;
+    if (from>through) return {byOperator,total:null,note:'Receita/HO fora da cobertura importada de '+coverage+'.'};
+    const identities = new Map();
+    let cents = 0, unassigned = 0;
+    for (const operator of commissionOperators(filter.campaign).values()) byOperator.set(operator.id, 0);
+    for (const row of commissions.payments) {
+      if (row.day < from || row.day > through) continue;
+      if (filter.campaign && row.campaign !== filter.campaign) continue;
+      if (!identities.has(row.label)) identities.set(row.label, commissionIdentity(row.label));
+      const identity = identities.get(row.label);
+      if (!identity) continue;
+      const {id} = identity;
+      if (filter.operator && id !== filter.operator) continue;
+      byOperator.set(id, byOperator.get(id) + row.cents);
+      cents += row.cents;
+      if (!row.campaign) unassigned += row.cents;
+    }
+    for (const [id, value] of byOperator) byOperator.set(id, value / 100);
+    const note = 'Receita/HO dos operadores identificados · cobertura de ' + coverage +
+      '.' + (filter.campaign ? '' : ' Sem campanha identificada no recorte: ' + money.format(unassigned / 100) + '.');
+    return {byOperator, total:cents / 100, from, through, note};
+  }
+
+  document.addEventListener('ranking-zip-imported', event => {
+        ({commissions, operationControl, roster = [], campaigns:zipCampaigns} = event.detail);
+    publishedCalendar=event.detail.calendar??null;
+    const activity = new Map();
+    for (const {agent,day,campaign} of event.detail.activity ?? []) {
+      if (!agent || agent === '0') continue;
+      activity.set(JSON.stringify([agent,day,campaign]),{agent,day,campaign});
+    }
+    operatorActivity = [...activity.values()];
+    reset();
+  });
+
+  function activeRoster(filter) {
+    const known = new Map(roster.map(item=>[item.agent,item]));
+    const agents = new Set(operatorActivity.filter(row=>
+      (!filter.campaign || row.campaign===filter.campaign) &&
+      (!filter.start || row.day>=filter.start) && (!filter.end || row.day<=filter.end)).map(row=>row.agent));
+    return [...agents].map(id=>known.get(id)).filter(Boolean)
+      .map(item=>commissionIdentity(item.login || item.agent,item.name)).filter(Boolean);
+  }
+
+  function operators(filter) {
+    const list = new Map();
+    for (const item of source?.coverage ?? []) {
+      if ((filter.campaign && item.campaign !== filter.campaign) ||
+          (filter.operator && item.login !== filter.operator) ||
+          item.start > filter.end || item.end < filter.start) continue;
+      const identity = commissionIdentity(item.login, item.name);
+      if (!identity) continue;
+      if (!list.has(item.login)) list.set(item.login, {...identity, coverage:[]});
+      list.get(item.login).coverage.push(item);
+    }
+    for (const item of activeRoster(filter)) {
+      if ((!filter.operator || item.id===filter.operator) && !list.has(item.id)) list.set(item.id,{...item,coverage:[]});
+    }
+    for (const item of commissionOperators(filter.campaign, filter).values()) {
+      if (filter.operator && item.id !== filter.operator) continue;
+      if (!list.has(item.id)) list.set(item.id, {...item, coverage:[]});
+    }
+    return [...list.values()];
+  }
+
+  function totals(operator, filter, rows) {
+    const sums = Object.fromEntries(keys.map(key => [key, 0]));
+    for (const row of rows) sums[row.metric] += row.value;
+    const campaigns = [...new Set(operator.coverage.map(item => item.campaign))];
+    return Object.fromEntries(keys.map(key => {
+      let complete = campaigns.length > 0;
+      for (let date = filter.start; date <= filter.end && complete; date = nextDay(date)) {
+        complete = campaigns.every(campaign => operator.coverage.some(item =>
+          item.campaign === campaign && item.start <= date && date <= item.end && item.metrics.includes(key)));
+      }
+      return [key, complete ? sums[key] : null];
+    }));
+  }
+
+  function defaults() {
+    const cutoff=today();
+    const bounds=[commissions?.end,operationControl?.end,...(source?.coverage??[]).map(item=>item.end)];
+    const end=bounds.filter(value=>value&&value<=cutoff).sort().at(-1)||cutoff;
+    return {start:end.slice(0, 8) + '01', end, operator:'', campaign:''};
+  }
+
+  function options(id, items, initial, value) {
+    const select = byId(id);
+    select.replaceChildren(new Option(initial, ''));
+    for (const [key, label] of items.sort((a, b) => a[1].localeCompare(b[1], 'pt-BR'))) {
+      select.add(new Option(label, key));
+    }
+    select.value = value;
+  }
+
+  function reset() {
+    active = defaults();
+    updateDateOptions();
+    refreshOptions();
+    render();
+  }
+
+  function refreshOptions() {
+    const coverage = source?.coverage ?? [];
+    const names = new Map();
+    for (const item of coverage) {
+      const identity = commissionIdentity(item.login,item.name);
+      if (identity) names.set(identity.id,identity.name);
+    }
+    for (const row of operationControl?.records ?? []) {
+      const operator = commissionIdentity(row.label);
+      if (operator) names.set(operator.id, operator.name);
+    }
+    for (const operator of activeRoster({})) names.set(operator.id,operator.name);
+    for (const operator of commissionOperators('').values()) names.set(operator.id, operator.name);
+    options('operador', [...names], 'Todos os operadores', active.operator);
+    const campaigns = zipCampaigns ?? [...new Set(coverage.map(item => item.campaign))];
+    options('campanha', campaigns.map(id => [id, campaignNames[id] || id]), 'Todas as campanhas', active.campaign);
+  }
+
+  function render() {
+    const single = Boolean(active.operator);
+    const beyondCoverage=active.start>defaults().end;
+    byId('filtro-status').textContent=beyondCoverage?'Sem dados de metas neste período. Confira a data dos relatórios comerciais no ZIP.':'';
+    for (const id of ['equipe', 'podSec', 'rankSec']) byId(id).classList.toggle('hide', single);
+    byId('individual').classList.toggle('hide', !single);
+    const month = active.end.slice(0, 7);
+    const calendar = source?.calendar ?? publishedCalendar;
+    const calendarKnown = calendar?.months.includes(month);
+    const plan=calendarKnown?calendar:{holidays:[],overrides:{}};
+    const observed=new Set(operatorActivity.filter(row=>!active.campaign||row.campaign===active.campaign).map(row=>row.day));
+    const elapsedDays=(from,end)=>{
+      if(calendarKnown)return workdays(from,end,plan);
+      return [...observed].filter(date=>date>=from&&date<=end).length || workdays(from,end,plan);
+    };
+    const remainingDays=end=>workdays(nextDay(end),monthEnd(end),plan);
+    const elapsed=elapsedDays(active.start,active.end);
+    const remaining=remainingDays(active.end);
+    byId('periodo').textContent = 'Período de ' + dateBR(active.start) + ' a ' + dateBR(active.end) +
+      ' · Meta mensal integral' + (calendarKnown ?
+        ' · ' + elapsed + ' dias operacionais no recorte e ' + remaining + ' após a data final' :
+        ' · Projeção estimada com os dias do OLOS e a escala padrão para os dias restantes');
+    const mapped = keys.filter(key => key === 'receita' && commissions?.end || Object.hasOwn(source?.mappings ?? {}, key) || operationControl?.mapped.includes(key)).length;
+    byId('origem').textContent = 'CobMais · ' + mapped + ' de 5 indicadores mapeados';
+    const rowsByOperator = new Map();
+    for (const row of source?.rows ?? []) {
+      if (row.day < active.start || row.day > active.end || (active.campaign && row.campaign !== active.campaign)) continue;
+      if (!rowsByOperator.has(row.login)) rowsByOperator.set(row.login, []);
+      rowsByOperator.get(row.login).push(row);
+    }
+    const revenue = commissionTotals(active);
+    const operational = new Map();
+    const operationalTotals = {};
+    for (const row of operationControl?.records ?? []) {
+      if(row.day < active.start || row.day > active.end || (active.campaign && row.campaign !== active.campaign)) continue;
+      if(systemAccount(row.label)) continue;
+      const operator = commissionIdentity(row.label);
+      if(active.operator && operator?.id !== active.operator) continue;
+      operationalTotals[row.metric]=(operationalTotals[row.metric]??0)+1;
+      if(!operator) continue;
+      if(!operational.has(operator.id)) operational.set(operator.id,{operator,values:{}});
+      const values = operational.get(operator.id).values;
+      values[row.metric] = (values[row.metric] ?? 0) + 1;
+    }
+    const selectedOperators = new Map(operators(active).map(item => [item.id,item]));
+    for(const {operator} of operational.values()) {
+      if(!selectedOperators.has(operator.id)) selectedOperators.set(operator.id,{...operator,coverage:[]});
+    }
+    byId('receita-status').textContent = [revenue.note,
+      operationControl ? 'Controle Operação: '+operationControl.mapped.length+' indicadores lidos. '+
+        (operationControl.notes.length ? operationControl.notes.join(' · ')+'. ' : '')+
+        'Metas sem realização aparecem como zero. Registros com operador sem vínculo entram no total da equipe.' : ''
+    ].filter(Boolean).join(' ');
+    const ranking = [...selectedOperators.values()].map(operator => {
+      const actual = totals(operator, active, rowsByOperator.get(operator.id) || []);
+      if (commissions) actual.receita = revenue.total == null ? null : revenue.byOperator.get(operator.id) ?? 0;
+      for (const metric of operationControl?.mapped ?? []) actual[metric] ??= beyondCoverage ? null : 0;
+      actual.pinpag ??= beyondCoverage ? null : 0;
+      for(const [metric,value] of Object.entries(operational.get(operator.id)?.values ?? {}))
+        actual[metric] = value;
+      const projections = Object.fromEntries(keys.map(key => [key, project(key, actual[key],
+        key==='receita'&&revenue.through?elapsedDays(revenue.from,revenue.through):elapsed,
+        key==='receita'&&revenue.through?remainingDays(revenue.through):remaining)]));
+      return {...operator, actual, projections, score:score(actual)};
+    }).sort((a, b) => (b.score ?? -1) - (a.score ?? -1) ||
+      a.name.localeCompare(b.name, 'pt-BR') || a.id.localeCompare(b.id));
+
+    if (!single) {
+      const teamForecast=revenue.through ?
+        project('receita',revenue.total,elapsedDays(revenue.from,revenue.through),remainingDays(revenue.through)).forecast : null;
+      renderTeam(ranking, revenue.total, operationalTotals, teamForecast, beyondCoverage);
+      byId('detalhe').replaceChildren();
+      return;
+    }
+    byId('detalhe').innerHTML = ranking.length ? renderDetail(ranking[0]) :
+      '<div class="empty">Sem cobertura declarada para este operador no período.</div>';
+  }
+
+  function renderTeam(ranking, revenueTotal, operationalTotals, teamForecast, beyondCoverage) {
+    const sum = values => values.length && values.every(value => value != null) ?
+      values.reduce((total, value) => total + value, 0) : null;
+    const qualified = ranking.filter(item => item.score != null);
+    const forecasts = ranking.map(item => keys.map(key => item.projections[key].ratio));
+    byId('noRitmo').textContent = forecasts.length && forecasts.some(values => values.some(value => value != null)) ?
+      forecasts.filter(values => values.every(value => value >= 1)).length + ' de ' + ranking.length : missing;
+    byId('metaEquipe').textContent = fmt('receita', ranking.length ? ranking.length * goals.receita[0] : null);
+    byId('realEquipe').textContent = fmt('receita', commissions ? revenueTotal : sum(ranking.map(item => item.actual.receita)));
+    byId('projEquipe').textContent = fmt('receita', commissions ? teamForecast : sum(ranking.map(item => item.projections.receita.forecast)));
+    byId('equipe-metricas').innerHTML = keys.slice(1).map(key => '<tr><td>' + goals[key][1] + '</td><td>' +
+      fmt(key, ranking.length ? ranking.length * goals[key][0] : null) + '</td><td>' +
+      fmt(key, beyondCoverage ? null : operationControl?.mapped.includes(key) ? operationalTotals[key]??0 : key==='pinpag' ? sum(ranking.map(item => item.actual[key]))??0 : sum(ranking.map(item => item.actual[key]))) + '</td><td>' +
+      fmt(key, sum(ranking.map(item => item.projections[key].forecast))) + '</td></tr>').join('');
+    byId('podium').innerHTML = qualified.slice(0, 3).map((item, index) =>
+      '<div class="card pod"><div class="place">' + ['🥇 1º LUGAR','🥈 2º LUGAR','🥉 3º LUGAR'][index] +
+      '</div><strong>' + escape(item.name) + '</strong><div class="score">' + pct(item.score) + '</div></div>'
+    ).join('') || '<div class="empty">Aguardando dados de desempenho dos operadores.</div>';
+    byId('ranking').innerHTML = ranking.map((item, index) =>
+      '<tr><td class="rank">' + (item.score == null ? '—' : index + 1 + 'º') +
+      '</td><td>' + escape(item.name) + '</td><td><b>' + pct(item.score) +
+      '</b>' + (item.score == null ? '' : '<div class="bar"><span style="width:' + item.score * 100 + '%"></span></div>') +
+      '</td>' + keys.map(key => '<td>' + pct(item.projections[key].attainment) + '</td>').join('') + '</tr>'
+    ).join('') || '<tr><td colspan="8">Dados indisponíveis para os filtros.</td></tr>';
+  }
+
+  function renderDetail(item) {
+    const cards = keys.map(key => {
+      const p = item.projections[key];
+      const [target, label] = goals[key];
+      return '<div class="goal"><h4>' + label + '</h4><div class="big">' + fmt(key, p.actual) +
+        '</div><div class="small">Meta mensal ' + fmt(key, target) + '</div>' +
+        (p.attainment == null ? '' : '<div class="progress"><span style="width:' + Math.min(1,p.attainment) * 100 + '%"></span></div>') +
+        '<div class="small">Atingimento ' + pct(p.attainment) + '</div><div class="small">Falta ' + fmt(key, p.left) + '</div></div>';
+    }).join('');
+    const projectionRows = keys.map(key => {
+      const p = item.projections[key];
+      return '<tr><td>' + goals[key][1] + '</td><td>' + fmt(key, p.actual) + '</td><td><b>' + fmt(key,p.forecast) +
+        '</b></td><td>' + pct(p.ratio) + '</td><td>' + fmt(key,p.left) + '</td><td>' +
+        (p.daily == null && p.left > 0 && p.forecast != null ? 'Sem dias restantes' : fmt(key,p.daily)) +
+        '</td><td class="status ' + (p.ratio == null ? '' : p.ratio >= 1 ? 'ok' : p.ratio >= .75 ? 'risk' : 'bad') +
+        '">' + p.status + '</td></tr>';
+    }).join('');
+    return '<div class="panel detail"><div class="detail-head"><h3>' +
+      escape(item.name) + '</h3><span class="muted">Pontuação <b>' + pct(item.score) +
+      '</b></span></div><div class="goal-grid">' + cards +
+      '</div><div class="projection"><h3>Projeção de fechamento por indicador</h3><div class="table-wrap"><table>' +
+      '<thead><tr><th>Indicador</th><th>Realizado</th><th>Projeção</th><th>Atingimento projetado</th>' +
+      '<th>Falta para meta</th><th>Necessário/dia</th><th>Situação</th></tr></thead><tbody>' +
+      projectionRows + '</tbody></table></div></div></div>';
+  }
+
+  const monthFormatter=new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'});
+
+  function monthLimit(month) {
+    const current=today();
+    const latest=defaults().end;
+    if(month===latest.slice(0,7))return latest;
+    return month===current.slice(0,7)?current:monthEnd(month+'-01');
+  }
+
+  function updateDateOptions() {
+    const month=active.start.slice(0,7);
+    const months=[];
+    for(let date=today().slice(0,7)+'-01';date>='2026-11-01';){
+      months.push(new Option(monthFormatter.format(day(date)),date.slice(0,7)));
+      date=iso(new Date(Date.UTC(day(date).getUTCFullYear(),day(date).getUTCMonth()-1,1)));
+    }
+    byId('mes').replaceChildren(...months);
+    byId('mes').value=month;
+    for(const field of ['inicio','fim']){
+      const choices=[];
+      for(let date=month+'-01';date<=monthLimit(month);date=nextDay(date))
+        choices.push(new Option(date.slice(-2),date));
+      byId(field).replaceChildren(...choices);
+    }
+    byId('inicio').value=active.start;
+    byId('fim').value=active.end;
+  }
+
+  byId('mes').onchange = () => {
+    const month=byId('mes').value;
+    active={...active,start:month+'-01',end:monthLimit(month)};
+    updateDateOptions();
+    render();
+  };
+  for(const field of ['inicio','fim'])byId(field).onchange = () => {
+    const start=byId('inicio').value,end=byId('fim').value;
+    active={...active,start:field==='fim'&&start>end?end:start,end:field==='inicio'&&start>end?start:end};
+    byId('inicio').value=active.start;
+    byId('fim').value=active.end;
+    render();
+  };
+  for(const [field,property] of [['operador','operator'],['campanha','campaign']]){
+    byId(field).onchange = () => {
+      active={...active,[property]:byId(field).value};
+      render();
+    };
+  }
+  byId('limpar').onclick = () => {
+    byId('filtro-status').textContent = '';
+    reset();
+  };
+  reset();
+})();
+
+</script><script>
+(async()=>{
+ const status=el('publicStatus');
+ try{
+  const response=await fetch('dados.json',{cache:'no-cache'});
+  if(!response.ok)throw Error('Arquivo de dados indisponível.');
+  const snapshot=await response.json();
+  if(![4,5].includes(snapshot.version)||!Array.isArray(snapshot.rows))throw Error('Formato de dados incompatível.');
+  rows=snapshot.rows;
+  agentDirectory=new Map(snapshot.operators??[]);
+  occupancyRows=snapshot.times??[];
+  occupancyEvents=snapshot.events??[];
+  for(const kind of ['events','deals']){
+   cobData[kind]=new Map(snapshot.cobmais?.[kind]??[]);
+   if(Array.isArray(snapshot.cobmais?.detail?.[kind]))cobData.detail[kind]=snapshot.cobmais.detail[kind];
+  }
+  applied=true;
+  document.dispatchEvent(new CustomEvent('ranking-zip-imported',{detail:{
+   ...snapshot.ranking,activity:rows,campaigns:[...new Set(rows.map(row=>row.campaign).filter(Boolean))]
+  }}));
+  overview();
+  status.textContent=snapshot.updatedAt?'Atualizado em '+new Date(snapshot.updatedAt).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'}):'';
+ }catch(error){status.textContent=error.message;}
+})();
+</script></body></html>
