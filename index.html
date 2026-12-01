@@ -68,8 +68,8 @@ button.chart-hour:hover,button.chart-hour[aria-pressed="true"]{background:#edf3f
 
 
 <section id="ranking-metas" hidden><div class="wrap">
-<div class="top"><div><div class="eyebrow">Control Desk · CobMais</div><h1>Ranking de Metas</h1><div class="sub" id="rm-periodo"></div></div><div class="tag" id="rm-origem"></div></div>
-<div class="panel filters"><div class="field"><label for="rm-mes">Mês</label><select id="rm-mes"></select></div><div class="field"><label for="rm-inicio">Dia inicial</label><select id="rm-inicio"></select></div><div class="field"><label for="rm-fim">Dia final</label><select id="rm-fim"></select></div><div class="field"><label for="rm-operador">Operador</label><select id="rm-operador"><option value="">Todos os operadores</option></select></div><div class="field"><label for="rm-campanha">Campanha</label><select id="rm-campanha"><option value="">Todas as campanhas</option></select></div><button type="button" class="secondary" id="rm-limpar">Limpar filtros</button></div><p id="rm-filtro-status" role="status"></p><p id="rm-receita-status" class="note" role="status"></p>
+<div class="top"><div><div class="eyebrow">Control Desk · CobMais</div><h1>Ranking de Metas</h1><div class="sub" id="rm-periodo"></div></div></div>
+<div class="panel filters"><div class="field"><label for="rm-mes">Mês</label><select id="rm-mes"></select></div><div class="field"><label for="rm-inicio">Dia inicial</label><select id="rm-inicio"></select></div><div class="field"><label for="rm-fim">Dia final</label><select id="rm-fim"></select></div><div class="field"><label for="rm-operador">Operador</label><select id="rm-operador"><option value="">Todos os operadores</option></select></div><div class="field"><label for="rm-campanha">Campanha</label><select id="rm-campanha"><option value="">Todas as campanhas</option></select></div><button type="button" class="secondary" id="rm-limpar">Limpar filtros</button></div><p id="rm-filtro-status" role="status"></p>
 <div id="rm-equipe" class="section"><h2>Resumo da equipe</h2><div class="metrics"><div class="card metric"><div class="label">Meta total de receita</div><div class="value" id="rm-metaEquipe">—</div><div class="hint">Soma das metas dos operadores filtrados</div></div><div class="card metric"><div class="label">Receita realizada no período</div><div class="value" id="rm-realEquipe">—</div><div class="hint">Total CobMais no período</div></div><div class="card metric"><div class="label">Projeção de fechamento</div><div class="value" id="rm-projEquipe">—</div><div class="hint">Estimativa baseada nos dias operacionais</div></div><div class="card metric"><div class="label">Operadores projetados para atingir as cinco metas</div><div class="value" id="rm-noRitmo">—</div><div class="hint">Pontuação projetada ≥ 100%</div></div></div><div class="panel table-wrap projection"><table><thead><tr><th>Indicador</th><th>Meta da equipe</th><th>Realizado</th><th>Projeção</th></tr></thead><tbody id="rm-equipe-metricas"></tbody></table></div></div>
 <div id="rm-podSec" class="section"><h2>Pódio</h2><div class="podium" id="rm-podium"></div></div>
 <div id="rm-rankSec" class="section"><h2>Ranking geral</h2><div class="panel table-wrap"><table><thead><tr><th>Pos.</th><th>Operador</th><th>Pontuação</th><th>Receita</th><th>Renegociação</th><th>EAV</th><th>Parcelamento</th><th>Pinpag</th></tr></thead><tbody id="rm-ranking"></tbody></table></div></div>
@@ -964,8 +964,6 @@ renderPauses();
       ' · Meta mensal integral' + (calendarKnown ?
         ' · ' + elapsed + ' dias operacionais no recorte e ' + remaining + ' após a data final' :
         ' · Projeção estimada com os dias do OLOS e a escala padrão para os dias restantes');
-    const mapped = keys.filter(key => key === 'receita' && commissions?.end || Object.hasOwn(source?.mappings ?? {}, key) || operationControl?.mapped.includes(key)).length;
-    byId('origem').textContent = 'CobMais · ' + mapped + ' de 5 indicadores mapeados';
     const rowsByOperator = new Map();
     for (const row of source?.rows ?? []) {
       if (row.day < active.start || row.day > active.end || (active.campaign && row.campaign !== active.campaign)) continue;
@@ -990,11 +988,6 @@ renderPauses();
     for(const {operator} of operational.values()) {
       if(!selectedOperators.has(operator.id)) selectedOperators.set(operator.id,{...operator,coverage:[]});
     }
-    byId('receita-status').textContent = [revenue.note,
-      operationControl ? 'Controle Operação: '+operationControl.mapped.length+' indicadores lidos. '+
-        (operationControl.notes.length ? operationControl.notes.join(' · ')+'. ' : '')+
-        'Metas sem realização aparecem como zero. Registros com operador sem vínculo entram no total da equipe.' : ''
-    ].filter(Boolean).join(' ');
     const ranking = [...selectedOperators.values()].map(operator => {
       const actual = totals(operator, active, rowsByOperator.get(operator.id) || []);
       if (commissions) actual.receita = revenue.total == null ? null : revenue.byOperator.get(operator.id) ?? 0;
