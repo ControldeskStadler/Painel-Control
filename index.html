@@ -1160,17 +1160,16 @@ renderPauses();
 </script><script>
 (async()=>{
  const status=el('publicStatus');
- try{
-  const response=await fetch('dados.json',{cache:'no-cache'});
-  if(!response.ok)throw Error('Arquivo de dados indisponível.');
-  const snapshot=await response.json();
-  if(![4,5].includes(snapshot.version)||!Array.isArray(snapshot.rows))throw Error('Formato de dados incompatível.');
+ function loadSnapshot(snapshot){
+  if(!snapshot||![4,5].includes(snapshot.version)||!Array.isArray(snapshot.rows))
+   throw Error('O arquivo publicado tem formato incompatível.');
   rows=snapshot.rows;
   agentDirectory=new Map(snapshot.operators??[]);
   occupancyRows=snapshot.times??[];
   occupancyEvents=snapshot.events??[];
   for(const kind of ['events','deals']){
    cobData[kind]=new Map(snapshot.cobmais?.[kind]??[]);
+   delete cobData.detail[kind];
    if(Array.isArray(snapshot.cobmais?.detail?.[kind]))cobData.detail[kind]=snapshot.cobmais.detail[kind];
   }
   applied=true;
@@ -1178,7 +1177,14 @@ renderPauses();
    ...snapshot.ranking,activity:rows,campaigns:[...new Set(rows.map(row=>row.campaign).filter(Boolean))]
   }}));
   overview();
-  status.textContent=snapshot.updatedAt?'Atualizado em '+new Date(snapshot.updatedAt).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'}):'';
- }catch(error){status.textContent=error.message;}
+  status.textContent=snapshot.updatedAt?'Atualizado em '+new Date(snapshot.updatedAt).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'}):'Dados carregados.';
+ }
+ try{
+  const response=await fetch('dados.json',{cache:'no-cache'});
+  if(!response.ok)throw Error('Dados indisponíveis no momento.');
+  loadSnapshot(await response.json());
+ }catch(error){
+  status.textContent=error instanceof SyntaxError?'O endereço dados.json não retornou um JSON válido. Verifique o arquivo publicado.':error.message;
+ }
 })();
 </script></body></html>
