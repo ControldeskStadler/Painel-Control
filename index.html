@@ -73,7 +73,6 @@ button.chart-hour:hover,button.chart-hour[aria-pressed="true"]{background:#edf3f
 <div id="rm-equipe" class="section"><h2>Resumo da equipe</h2><div class="metrics"><div class="card metric"><div class="label">Meta total de receita</div><div class="value" id="rm-metaEquipe">—</div><div class="hint">Soma das metas dos operadores filtrados</div></div><div class="card metric"><div class="label">Receita realizada no período</div><div class="value" id="rm-realEquipe">—</div><div class="hint">Total CobMais no período</div></div><div class="card metric"><div class="label">Projeção de fechamento</div><div class="value" id="rm-projEquipe">—</div><div class="hint">Estimativa baseada nos dias operacionais</div></div><div class="card metric"><div class="label">Operadores projetados para atingir as cinco metas</div><div class="value" id="rm-noRitmo">—</div><div class="hint">Pontuação projetada ≥ 100%</div></div></div><div class="panel table-wrap projection"><table><thead><tr><th>Indicador</th><th>Meta da equipe</th><th>Realizado</th><th>Projeção</th></tr></thead><tbody id="rm-equipe-metricas"></tbody></table></div></div>
 <div id="rm-podSec" class="section"><h2>Pódio</h2><div class="podium" id="rm-podium"></div></div>
 <div id="rm-rankSec" class="section"><h2>Ranking geral</h2><div class="panel table-wrap"><table><thead><tr><th>Pos.</th><th>Operador</th><th>Pontuação</th><th>Receita</th><th>Renegociação</th><th>EAV</th><th>Parcelamento</th><th>Pinpag</th></tr></thead><tbody id="rm-ranking"></tbody></table></div></div>
-<div id="rm-prorrogSec" class="section"><h2>Prorrogações pagas por operador</h2><div class="panel table-wrap"><table><thead><tr><th scope="col">Operador</th><th scope="col">Prorrogações pagas</th></tr></thead><tbody id="rm-prorrogRanking"></tbody></table></div></div>
 <div id="rm-individual" class="section hide"><h2 id="rm-detTitle">Metas e projeção do operador</h2><div id="rm-detalhe"><div class="empty"></div></div></div>
 
 
@@ -965,7 +964,7 @@ renderPauses();
     const single = Boolean(active.operator);
     const beyondCoverage=active.start>defaults().end;
     byId('filtro-status').textContent=beyondCoverage?'Sem dados de metas neste período. Confira a data dos relatórios comerciais no ZIP.':'';
-    for (const id of ['equipe', 'podSec', 'rankSec', 'prorrogSec']) byId(id).classList.toggle('hide', single);
+    for (const id of ['equipe', 'podSec', 'rankSec']) byId(id).classList.toggle('hide', single);
     byId('individual').classList.toggle('hide', !single);
     const month = active.end.slice(0, 7);
     const calendar = source?.calendar ?? publishedCalendar;
@@ -992,15 +991,28 @@ renderPauses();
     const revenue = commissionTotals(active);
     const operational = new Map();
     const operationalTotals = {};
+    const extensionTotals = {count:0,cents:0,valued:0};
     for (const row of operationControl?.records ?? []) {
       if(row.day < active.start || row.day > active.end || (active.campaign && row.campaign !== active.campaign)) continue;
       if(systemAccount(row.label)) continue;
       const operator = commissionIdentity(row.label);
       if(active.operator && operator?.id !== active.operator) continue;
       operationalTotals[row.metric]=(operationalTotals[row.metric]??0)+1;
+      if(row.metric==='prorrogacao'){
+        extensionTotals.count++;
+        if(Number.isSafeInteger(row.valueCents)){
+          extensionTotals.cents+=row.valueCents;
+          extensionTotals.valued++;
+        }
+      }
       if(!operator) continue;
       if(!operational.has(operator.id)) operational.set(operator.id,{operator,values:{}});
-      const values = operational.get(operator.id).values;
+      const entry=operational.get(operator.id);
+      if(row.metric==='prorrogacao'&&Number.isSafeInteger(row.valueCents)){
+        entry.extensionCents=(entry.extensionCents??0)+row.valueCents;
+        entry.extensionValued=(entry.extensionValued??0)+1;
+      }
+      const values = entry.values;
       values[row.metric] = (values[row.metric] ?? 0) + 1;
     }
     const selectedOperators = new Map(operators(active).map(item => [item.id,item]));
@@ -1017,15 +1029,14 @@ renderPauses();
       const projections = Object.fromEntries(keys.map(key => [key, project(key, actual[key],
         key==='receita'&&revenue.through?elapsedDays(revenue.from,revenue.through):elapsed,
         key==='receita'&&revenue.through?remainingDays(revenue.through):remaining)]));
-      return {...operator, actual, projections, adjustment:revenue.deductions?.get(operator.id), score:score(actual)};
+      return {...operator, actual, projections, extensionCents:operational.get(operator.id)?.extensionCents??0, extensionValued:operational.get(operator.id)?.extensionValued??0, adjustment:revenue.deductions?.get(operator.id), score:score(actual)};
     }).sort((a, b) => (b.score ?? -1) - (a.score ?? -1) ||
       a.name.localeCompare(b.name, 'pt-BR') || a.id.localeCompare(b.id));
 
     if (!single) {
       const teamForecast=revenue.through ?
         project('receita',revenue.total,elapsedDays(revenue.from,revenue.through),remainingDays(revenue.through)).forecast : null;
-      renderTeam(ranking, revenue.total, operationalTotals, teamForecast, beyondCoverage);
-      renderExtensions(ranking,beyondCoverage);
+      renderTeam(ranking, revenue.total, operationalTotals, teamForecast, beyondCoverage, extensionTotals);
       byId('detalhe').replaceChildren();
       return;
     }
@@ -1033,19 +1044,11 @@ renderPauses();
       '<div class="empty">Sem cobertura declarada para este operador no período.</div>';
   }
 
-  function renderExtensions(ranking,beyondCoverage) {
-    const medals=['🥇','🥈','🥉'];
-    const paid=ranking.filter(item=>item.actual.prorrogacao>0).sort((a,b)=>
-      b.actual.prorrogacao-a.actual.prorrogacao||a.name.localeCompare(b.name,'pt-BR')||a.id.localeCompare(b.id));
-    const content=paid.map((item,index)=>'<tr><td>'+
-      (index<3?'<span role="img" aria-label="'+(index+1)+'º lugar">'+medals[index]+'</span> ':'')+
-      escape(item.name)+'</td><td>'+number.format(item.actual.prorrogacao)+'</td></tr>').join('');
-    const empty=beyondCoverage||!operationControl?.mapped.includes('prorrogacao')?
-      'Dados de prorrogações indisponíveis para o período.':'Nenhuma prorrogação paga no recorte.';
-    byId('prorrogRanking').innerHTML=content||'<tr><td colspan="2">'+empty+'</td></tr>';
+  function extensionDisplay(count,cents,valued) {
+    return {count:fmt('prorrogacao',count),amount:fmt('receita',count===0||count!=null&&valued===count?cents/100:null)};
   }
 
-  function renderTeam(ranking, revenueTotal, operationalTotals, teamForecast, beyondCoverage) {
+  function renderTeam(ranking, revenueTotal, operationalTotals, teamForecast, beyondCoverage, extensionTotals) {
     const sum = values => values.length && values.every(value => value != null) ?
       values.reduce((total, value) => total + value, 0) : null;
     const qualified = ranking.filter(item => item.score != null);
@@ -1055,10 +1058,14 @@ renderPauses();
     byId('metaEquipe').textContent = fmt('receita', ranking.length ? ranking.length * goals.receita[0] : null);
     byId('realEquipe').textContent = fmt('receita', commissions ? revenueTotal : sum(ranking.map(item => item.actual.receita)));
     byId('projEquipe').textContent = fmt('receita', commissions ? teamForecast : sum(ranking.map(item => item.projections.receita.forecast)));
+    const extensions=extensionDisplay(
+      !beyondCoverage&&operationControl?.mapped.includes('prorrogacao')?extensionTotals.count:null,
+      extensionTotals.cents,extensionTotals.valued);
     byId('equipe-metricas').innerHTML = keys.slice(1).map(key => '<tr><td>' + goals[key][1] + '</td><td>' +
       fmt(key, ranking.length ? ranking.length * goals[key][0] : null) + '</td><td>' +
       fmt(key, beyondCoverage ? null : operationControl?.mapped.includes(key) ? operationalTotals[key]??0 : key==='pinpag' ? sum(ranking.map(item => item.actual[key]))??0 : sum(ranking.map(item => item.actual[key]))) + '</td><td>' +
-      fmt(key, sum(ranking.map(item => item.projections[key].forecast))) + '</td></tr>').join('');
+      fmt(key, sum(ranking.map(item => item.projections[key].forecast))) + '</td></tr>').join('')+
+      '<tr><td>Prorrogações pagas</td><td>—</td><td>'+extensions.count+' · '+extensions.amount+'</td><td>—</td></tr>';
     byId('podium').innerHTML = qualified.slice(0, 3).map((item, index) =>
       '<div class="card pod"><div class="place">' + ['🥇 1º LUGAR','🥈 2º LUGAR','🥉 3º LUGAR'][index] +
       '</div><strong>' + escape(item.name) + '</strong><div class="score">' + pct(item.score) + '</div></div>'
@@ -1084,6 +1091,9 @@ renderPauses();
         (p.attainment == null ? '' : '<div class="progress"><span style="width:' + Math.min(1,p.attainment) * 100 + '%"></span></div>') +
         '<div class="small">Atingimento ' + pct(p.attainment) + '</div><div class="small">Falta ' + fmt(key, p.left) + '</div></div>';
     }).join('');
+    const extensions=extensionDisplay(item.actual.prorrogacao,item.extensionCents,item.extensionValued);
+    const extensionCard='<div class="goal"><h4>Prorrogações pagas</h4><div class="big">'+extensions.count+
+      '</div><div class="small">Valor total '+extensions.amount+'</div></div>';
     const projectionRows = keys.map(key => {
       const p = item.projections[key];
       return '<tr><td>' + goals[key][1] + '</td><td>' + fmt(key, p.actual) + '</td><td><b>' + fmt(key,p.forecast) +
@@ -1095,8 +1105,7 @@ renderPauses();
     return '<div class="panel detail"><div class="detail-head"><h3>' +
       escape(item.name) + '</h3><span class="muted">Pontuação <b>' + pct(item.score) +
       '</b></span></div>' +
-      '<p>Prorrogações pagas <strong>'+fmt('prorrogacao',item.actual.prorrogacao)+'</strong></p>'+
-      '<div class="goal-grid">' + cards +
+      '<div class="goal-grid">' + cards + extensionCard +
       '</div><div class="projection"><h3>Projeção de fechamento por indicador</h3><div class="table-wrap"><table>' +
       '<thead><tr><th>Indicador</th><th>Realizado</th><th>Projeção</th><th>Atingimento projetado</th>' +
       '<th>Falta para meta</th><th>Necessário/dia</th><th>Situação</th></tr></thead><tbody>' +
